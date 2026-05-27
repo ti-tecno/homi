@@ -1,0 +1,5 @@
+- [x] Crear estructura de componentes del frontend MarHost
+- [x] Implementar estilos globales y de aplicación
+- [x] Implementar lógica de propiedades, pasos, validaciones y envío
+- [x] Integrar formulario completo en App y conectar componentes
+- [ ] Verificar build del proyecto
