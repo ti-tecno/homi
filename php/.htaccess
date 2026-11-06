@@ -1,0 +1,55 @@
+## Homi · .htaccess raíz
+## Neubox / cPanel · Apache
+
+Options -Indexes
+ServerSignature Off
+
+# ── Forzar HTTPS ──────────────────────────────────────────────
+RewriteEngine On
+RewriteCond %{HTTPS} off
+# En local (WAMP, Alias /homi) no se fuerza HTTPS
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# ── Seguridad de archivos sensibles ───────────────────────────
+<FilesMatch "(config\.php|config\.local|\.env|install\.sql|composer\.lock|\.git)">
+    # Apache 2.4 (WAMP y servidores actuales) y 2.2 (sintaxis vieja)
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── Cabeceras de seguridad ────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── PHP: desactivar exposición de versión ─────────────────────
+<IfModule mod_php.c>
+    php_flag expose_php Off
+</IfModule>
+
+# ── Proteger carpeta uploads (sin ejecución de PHP) ───────────
+<IfModule mod_rewrite.c>
+    RewriteRule ^uploads/.*\.php$ - [F,L]
+</IfModule>
+
+# ── Cache para assets estáticos ───────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html             "access plus 0 seconds"
+    ExpiresByType text/css              "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg            "access plus 1 month"
+    ExpiresByType image/png             "access plus 1 month"
+</IfModule>
+
+# ── Página de error personalizada ─────────────────────────────
+ErrorDocument 404 /index.html

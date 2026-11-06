@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bienvenido a Homy Laguna · Xalapa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF0ED; --paper:#FFFFFF; --ink:#18302D; --soft:#4F6662;
+  --lagoon:#1F5A54; --lagoon-2:#2F7C73; --moss:#5E7B4C; --gold:#B8904A;
+  --coffee:#5A3A28; --line:#CFDCD7; --pend:#FFF4DC; --pend-ink:#7A5716;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1D1B; --paper:#172A27; --ink:#E4EEEA; --soft:#A6BBB5;
+    --lagoon:#5FB3A8; --lagoon-2:#7CCABF; --moss:#9DBB86; --gold:#D8B26A;
+    --coffee:#D9B394; --line:#2A4440; --pend:#3A2F18; --pend-ink:#F1D08E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1D1B; --paper:#172A27; --ink:#E4EEEA; --soft:#A6BBB5;
+  --lagoon:#5FB3A8; --lagoon-2:#7CCABF; --moss:#9DBB86; --gold:#D8B26A;
+  --coffee:#D9B394; --line:#2A4440; --pend:#3A2F18; --pend-ink:#F1D08E;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+p{margin:0 0 .8em}
+a{color:var(--lagoon)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ---------- Hero (blanco + menta) ---------- */
+.hero{background:#FFFFFF;color:#17392F;border-bottom:1px solid #CDEFE0}
+.hero-text{max-width:640px;margin:0 auto;padding:44px 24px 20px;text-align:center}
+.hero-text .hi{font-weight:500;color:#2E9E78;font-size:15px;margin:0 0 6px}
+.hero-text h1{font-size:clamp(42px,11vw,68px);color:#17392F;letter-spacing:-.02em}
+.hero-text .sub{color:#4A6B61;max-width:32ch;margin:12px auto 0}
+.hero-art{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 7s ease-in-out infinite}
+.ripple:nth-of-type(2){animation-delay:-2.3s}.ripple:nth-of-type(3){animation-delay:-4.6s}
+@keyframes ripple{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(1.25);opacity:.4}}
+.hero-foot{background:#E6F7EF;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 10px;padding:14px 16px}
+.hero-foot span{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #BDE8D4;color:#17392F;border-radius:999px;padding:6px 12px;font-size:14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#10231E;border-color:#1F4238}
+:root:not([data-theme="light"]) .hero-text h1{color:#EAF8F2}:root:not([data-theme="light"]) .hero-text .sub{color:#A9CFC2}:root:not([data-theme="light"]) .hero-text .hi{color:#7EDDB8}
+:root:not([data-theme="light"]) .hero-foot{background:#143029}:root:not([data-theme="light"]) .hero-foot span{background:#10231E;border-color:#2A5448;color:#EAF8F2}}
+:root[data-theme="dark"] .hero{background:#10231E;border-color:#1F4238}
+:root[data-theme="dark"] .hero-text h1{color:#EAF8F2}:root[data-theme="dark"] .hero-text .sub{color:#A9CFC2}
+:root[data-theme="dark"] .hero-foot{background:#143029}:root[data-theme="dark"] .hero-foot span{background:#10231E;border-color:#2A5448;color:#EAF8F2}
+
+/* ---------- Layout ---------- */
+main{max-width:640px;margin:0 auto;padding:8px 20px 40px}
+section{padding:34px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:28px;margin-bottom:12px;color:var(--ink)}
+h3{font-size:19px;margin:18px 0 6px}
+.lead{font-size:17px;color:var(--soft)}
+.muted{color:var(--soft);font-size:14px}
+
+/* Pendiente */
+.pend{display:inline-block;background:var(--pend);color:var(--pend-ink);border:1px dashed var(--gold);border-radius:6px;padding:0 8px;font-size:.92em;font-weight:500}
+
+/* Nav */
+.jump{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+
+/* WiFi */
+.wifi{display:flex;gap:20px;align-items:center;background:var(--lagoon);color:#fff;border-radius:22px;padding:22px;margin-top:6px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wifi{background:#1C4B46}}
+:root[data-theme="dark"] .wifi{background:#1C4B46}
+.wifi .qr{flex:0 0 auto;width:132px;height:132px;background:#fff;border-radius:14px;padding:10px;display:grid;place-items:center;color:#1F5A54;font-size:12px;text-align:center}
+.wifi .qr img,.wifi .qr canvas{width:112px!important;height:112px!important}
+.wifi dl{margin:0}
+.wifi dt{font-size:13px;opacity:.8}
+.wifi dd{margin:0 0 10px;font-weight:600;font-size:18px;word-break:break-all}
+.wifi .pend{color:#7A5716}
+@media (max-width:420px){.wifi{flex-direction:column;text-align:center}}
+
+.times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.time{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.time b{display:block;font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;color:var(--lagoon);line-height:1.1}
+
+/* Steps (secuencias reales) */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0 0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 50px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--lagoon);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+ol.steps li::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+ol.steps li strong{display:block}
+
+/* Amenidades */
+.amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.amen div{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:14px}
+.amen svg{flex:0 0 26px;width:26px;height:26px;stroke:var(--lagoon);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Café */
+.coffee{background:var(--paper);border-left:4px solid var(--coffee);border-radius:4px 18px 18px 4px;padding:18px 20px;margin-top:10px}
+.coffee h3{margin-top:0;color:var(--coffee)}
+
+/* Reglas */
+ul.rules{list-style:none;padding:0;margin:8px 0 0}
+ul.rules li{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+ul.rules li:last-child{border-bottom:0}
+ul.rules .ico{flex:0 0 28px;font-size:20px;line-height:1.4}
+
+/* Lugares */
+.places{display:grid;gap:12px;margin-top:10px}
+.place{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.place h3{margin:0 0 2px;font-size:18px}
+.place .tag{font-size:13px;color:var(--moss);font-weight:500}
+.place p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+
+/* Contacto */
+.contact{background:var(--lagoon);color:#fff;border-radius:22px;padding:24px;margin-top:10px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .contact{background:#1C4B46}}
+:root[data-theme="dark"] .contact{background:#1C4B46}
+.contact h3{margin-top:0}
+.contact .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.2)}
+.contact .row b{font-weight:600}
+.btn{display:inline-block;margin-top:14px;background:var(--gold);color:#1B1408;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px}
+
+footer{text-align:center;padding:30px 20px 40px;color:var(--soft);font-size:14px}
+footer .sig{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--lagoon)}
+
+@media (prefers-reduced-motion:reduce){.ripple{animation:none}html{scroll-behavior:auto}}
+@media print{
+  .jump{display:none}
+  body{background:#fff}
+  section{break-inside:avoid}
+  .ripple{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="hi">Bienvenido a</p>
+    <h1>Homy Laguna</h1>
+    <p class="sub">Tu departamento renovado en Xalapa, cerca de la laguna. Aquí tienes todo lo que necesitas para tu estancia.</p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 640 200" aria-hidden="true">
+    <circle cx="470" cy="70" r="30" fill="#CFF2E2"/>
+    <path d="M0 120 L90 62 L160 96 L250 40 L340 92 L410 66 L500 104 L580 70 L640 92 L640 132 L0 132 Z" fill="#BFEBD8"/>
+    <path d="M0 132 L70 104 L150 120 L230 96 L320 124 L420 102 L520 124 L640 106 L640 140 L0 140 Z" fill="#7FD3AF"/>
+    <rect x="0" y="140" width="640" height="60" fill="#E6F7EF"/>
+    <rect class="ripple" x="440" y="152" width="60" height="4" rx="2" fill="#9EDFC3"/>
+    <rect class="ripple" x="450" y="166" width="40" height="4" rx="2" fill="#9EDFC3"/>
+    <rect class="ripple" x="460" y="180" width="20" height="4" rx="2" fill="#9EDFC3"/>
+    <g stroke="#9EDFC3" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M60 160 q20 -7 40 0 t40 0"/>
+      <path d="M220 178 q20 -7 40 0 t40 0 t40 0"/>
+    </g>
+  </svg>
+  <div class="hero-foot">
+    <span>👥 2 huéspedes</span><span>🛏️ 1 recámara</span><span>🚿 1 baño</span><span>🚗 Estacionamiento</span>
+  </div>
+</header>
+
+<main>
+  <nav class="jump" aria-label="Secciones">
+    <a href="#esencial">WiFi y horarios</a>
+    <a href="#llegada">Llegada</a>
+    <a href="#depa">El depa</a>
+    <a href="#cafe">Café</a>
+    <a href="#reglas">Reglas</a>
+    <a href="#salida">Salida</a>
+    <a href="#xalapa">Xalapa</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section id="esencial">
+    <h2>Lo esencial</h2>
+    <p class="lead">Escanea el código con la cámara de tu celular para conectarte al WiFi.</p>
+    <div class="wifi">
+      <div class="qr" id="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeAQAAAADlUEq3AAACnElEQVR4nO2bUYrcMAyGf9WBfXRuMEfJ3qBHKnuk3iA5yhxgwPM44PD3QbKdlBa2S3dQqfQQ4sn3IBCy/EseId5t+5f3s0DAz4HBtb+xJAK5gmQFVySSrO17rk58DvgnOLMHaheyJMorACA/BNsMkCS5evI54BO8i8gMYJsT5RW7AEjEcn2xWG4i8vluBPwheDou8k24zYUC7BORH/IsNwL+O/D9hfLtKoJtTtTHUp7vRsB/Ak8AEgHsALALtzlV4C7Acp0qt/kGLPxsNwL+MDxptNTybbKt9GuduF0eQgCw79mLzwEfbeoJpibIifaGF44lQg/6hME1m+JTPbg0KYiFFfrQrww96BFu0Sqm3nVplgiorCe5hqJ3CYMsmmAAMvvhM9F6MqUFdIkcdAlrBLUxs2b2uAEWy8yIoGu4Vb8CAOh1sHXaRq80IugUxsi8YxiLdUOt0W1V0onPAZ/sNIJItG1TN9UxoCAjB53COl2yfDtGS+vgmD3FdMkpjGPI+ptlY4XKjCYPnfgc8MnaWcWEREtJExfjnBN60CkMK3f5nINaApvWWKIO+oVN0ds+yV4HW/p1JCLoF84V6NNcsRn9LtguD53Wi1wq+DY78jngYXbazJZ5+rBll4IFkYNeYauD2lpD3zZZTzIjRx10C7cIjv5L66qNvmhL04igR7gdQwtg22Y/xPTRYL+Q6MTngE/GYWvXEKt+SzwOLSIHXcKnO9uttQadD+a2s65AnGS8wsdJUks1jPng4bfIQZ9wuycz5hAlnWcTAKzlHRH0CE+//HX5LsBSQAFSBe6zAPnmxOeAfw/voi2abU7km0znm2w+ff7f4dONinHdif38UhoXu6hP+HgWXYGmDFsv7dRziwh6hCX+w/uPwz8ADeBlSZZKpvIAAAAASUVORK5CYII=" alt="Código QR del WiFi" width="112" height="112"></div>
+      <dl>
+        <dt>Red</dt><dd data-f="wifiRed"></dd>
+        <dt>Contraseña</dt><dd data-f="wifiClave"></dd>
+      </dl>
+    </div>
+    <div class="times">
+      <div class="time">Entrada desde<b data-f="checkIn"></b></div>
+      <div class="time">Salida antes de<b data-f="checkOut"></b></div>
+    </div>
+  </section>
+
+  <section id="llegada">
+    <h2>Cómo llegar y entrar</h2>
+    <ol class="steps">
+      <li><strong>Dirección</strong><span data-f="direccion"></span><br><a id="mapa" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></li>
+      <li><strong>Estaciona tu auto</strong>Tienes estacionamiento incluido dentro de la propiedad, sin costo.</li>
+      <li><strong>Avísanos cuando estés cerca</strong>Escríbenos por el chat de Airbnb para que alguien esté listo para recibirte.</li>
+      <li><strong>Recibe tus llaves</strong>Una persona te abrirá la puerta y te entregará las llaves del departamento.</li>
+    </ol>
+  </section>
+
+  <section id="depa">
+    <h2>Tu departamento</h2>
+    <p>Está recién renovado y pensado para dos personas: cómodo para descansar y con todo lo necesario para trabajar.</p>
+    <div class="amen">
+      <div><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg>WiFi</div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Espacio de trabajo</div>
+      <div><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12" rx="1.5"/><path d="M8 20h8"/></svg>Televisión</div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 11h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M8 15h2"/></svg>Cocina equipada</div>
+      <div><svg viewBox="0 0 24 24"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg>Cafetera espresso</div>
+      <div><svg viewBox="0 0 24 24"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/></svg>Estacionamiento gratis</div>
+    </div>
+  </section>
+
+  <section id="cafe">
+    <h2>Café de la casa</h2>
+    <p>Xalapa es tierra de café, así que dejamos una máquina de espresso para que empieces bien el día.</p>
+    <div class="coffee">
+      <h3>Para preparar tu espresso</h3>
+      <ol class="steps">
+        <li>Llena el depósito con agua limpia y enciende la máquina. Espera a que se caliente.</li>
+        <li>Pon café molido en el portafiltro y presiónalo suavemente.</li>
+        <li>Coloca el portafiltro, pon tu taza debajo y presiona el botón de extracción.</li>
+        <li>Al terminar, tira el café usado y enjuaga el portafiltro.</li>
+      </ol>
+      <p class="muted" data-f="cafeNota"></p>
+    </div>
+  </section>
+
+  <section id="reglas">
+    <h2>Reglas de la casa</h2>
+    <ul class="rules">
+      <li><span class="ico">👥</span><span>Máximo 2 huéspedes. Las visitas deben registrarse previamente.</span></li>
+      <li><span class="ico">🚭</span><span>No se permite fumar dentro del departamento.</span></li>
+      <li><span class="ico">🌙</span><span>Horario de silencio: <span data-f="silencio"></span>. Cuidemos el descanso de los vecinos.</span></li>
+      <li><span class="ico">🎉</span><span>No se permiten fiestas ni eventos.</span></li>
+      <li><span class="ico">🐾</span><span data-f="mascotas"></span></li>
+      <li><span class="ico">💡</span><span>Apaga luces, TV y cafetera al salir.</span></li>
+    </ul>
+  </section>
+
+  <section id="salida">
+    <h2>Antes de irte</h2>
+    <p>Gracias por cuidar el departamento. Solo te pedimos esto al hacer check-out:</p>
+    <ol class="steps">
+      <li>Lava o deja en el fregadero los trastes que hayas usado.</li>
+      <li>Junta la basura en las bolsas y déjala <span data-f="basura"></span>.</li>
+      <li>Apaga luces, aparatos y la cafetera; cierra ventanas.</li>
+      <li>Revisa que no olvides nada: cargadores, ropa, documentos.</li>
+      <li>Cierra la puerta al salir y avísanos por el chat de Airbnb.</li>
+    </ol>
+  </section>
+
+  <section id="xalapa">
+    <h2>Xalapa a tu alrededor</h2>
+    <p>Algunos lugares que te recomendamos durante tu estancia:</p>
+    <div class="places">
+      <div class="place"><h3>Los Lagos del Dique</h3><span class="tag">Caminar y correr</span><p>Un circuito arbolado alrededor del agua, ideal para salir temprano o al atardecer.</p></div>
+      <div class="place"><h3>Parque Juárez y el Centro</h3><span class="tag">Paseo</span><p>El corazón de la ciudad, con vista a las montañas, cafés y la Catedral a unos pasos.</p></div>
+      <div class="place"><h3>Museo de Antropología</h3><span class="tag">Cultura</span><p>Una de las colecciones olmecas más importantes del país, con sus famosas cabezas colosales.</p></div>
+      <div class="place"><h3>Coatepec y Xico</h3><span class="tag">Escapada</span><p>Pueblos mágicos cercanos, perfectos para probar café de altura y conocer cascadas.</p></div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>¿Necesitas algo?</h2>
+    <div class="contact">
+      <h3>Estamos para ayudarte</h3>
+      <p>Escríbenos por el chat de Airbnb; normalmente respondemos en menos de una hora.</p>
+      <div class="row"><span>Anfitrión</span><b data-f="anfitrion"></b></div>
+      <div class="row"><span>Teléfono</span><b><a href="tel:+522287542755" style="color:#fff" data-f="telefono"></a></b></div>
+      <div class="row"><span>Emergencias</span><b>911</b></div>
+      <a class="btn" href="https://www.airbnb.com/rooms/1678552859918554336" target="_blank" rel="noopener">Ver anuncio en Airbnb</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="sig">¡Disfruta tu estancia!</div>
+  Homy Laguna · Xalapa, Veracruz
+</footer>
+
+<script>
+/* =========================================================
+   DATOS DEL DEPARTAMENTO — edita solo esta sección.
+   Lo que quede vacío ("") se muestra como "Por definir".
+   ========================================================= */
+const CONFIG = {
+  wifiRed:   "HomiCasaBlanca",
+  wifiClave: "Bienvenido_",
+  checkIn:   "15:00",            // ej. "15:00"
+  checkOut:  "12:00",            // ej. "11:00"
+  direccion: "Orestes Gadda 6, col. Casa Blanca, Xalapa, Ver.",
+  mapsUrl:   "https://maps.app.goo.gl/1oDwxYhkSHN22JXd6",            // enlace de Google Maps
+  silencio:  "a partir de las 22:00",            // ej. "22:00 a 8:00"
+  mascotas:  "No se permiten mascotas.",            // ej. "No se permiten mascotas."
+  basura:    "en la entrada del departamento",            // dónde dejar la basura
+  cafeNota:  "",            // nota opcional sobre la cafetera o el café
+  anfitrion: "Carlos de Ita",
+  telefono:  "228 754 2755"
+};
+
+const PEND = '<span class="pend">Por definir</span>';
+document.querySelectorAll("[data-f]").forEach(el => {
+  const v = (CONFIG[el.dataset.f] || "").trim();
+  if (v) el.textContent = v;
+  else if (el.dataset.f === "cafeNota") el.remove();
+  else el.innerHTML = PEND;
+});
+
+const mapa = document.getElementById("mapa");
+if (CONFIG.mapsUrl) mapa.href = CONFIG.mapsUrl; else mapa.remove();
+
+</script>
+</body>
+</html>

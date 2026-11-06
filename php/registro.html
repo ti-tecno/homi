@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homi · Registro de Huésped</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS — overridden per property
+═══════════════════════════════════════ */
+:root {
+  --accent1:    #1aa6b7;
+  --accent2:    #e8694a;
+  --accent3:    #c9a84c;
+  --seafoam:    #7ecba1;
+  --deep:       #061e2e;
+  --card-bg:    rgba(10,61,92,0.35);
+  --input-bg:   rgba(6,30,46,0.7);
+  --sand:       #f2e8d5;
+  --muted:      rgba(242,232,213,0.5);
+  --border:     rgba(26,166,183,0.18);
+  --error:      #e85a4a;
+  --grad-from:  #061e2e;
+  --grad-to:    #050f1a;
+  --glow1:      rgba(26,166,183,0.07);
+  --glow2:      rgba(232,105,74,0.05);
+}
+
+/* Boca del Río — ocean palette (default) */
+body.prop-bocadelrio {
+  --accent1: #1aa6b7; --accent2: #e8694a; --accent3: #c9a84c;
+  --deep: #061e2e; --card-bg: rgba(10,61,92,0.35); --input-bg: rgba(6,30,46,0.7);
+  --border: rgba(26,166,183,0.18); --glow1: rgba(26,166,183,0.08); --glow2: rgba(232,105,74,0.05);
+  --grad-from: #061e2e; --grad-to: #050f1a;
+}
+
+/* Xalapa — mountain/forest palette */
+body.prop-xalapa {
+  --accent1: #4a9e6b; --accent2: #c9614a; --accent3: #a07c3a;
+  --deep: #0e1f14; --card-bg: rgba(18,44,24,0.45); --input-bg: rgba(8,20,10,0.75);
+  --border: rgba(74,158,107,0.2); --glow1: rgba(74,158,107,0.08); --glow2: rgba(201,97,74,0.05);
+  --grad-from: #0e1f14; --grad-to: #080f08;
+}
+
+/* Default / sin propiedad — neutral */
+body.prop-default {
+  --accent1: #7b8fa0; --accent2: #c08060; --accent3: #b09050;
+  --deep: #141820; --card-bg: rgba(30,40,55,0.4); --input-bg: rgba(10,14,22,0.75);
+  --border: rgba(123,143,160,0.2); --glow1: rgba(123,143,160,0.06); --glow2: rgba(192,128,96,0.05);
+  --grad-from: #141820; --grad-to: #0a0d12;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--sand);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background .4s;
+}
+
+body::before {
+  content:'';
+  position: fixed; inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 20%, var(--glow1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, var(--glow2) 0%, transparent 60%),
+    linear-gradient(180deg, var(--grad-from) 0%, var(--grad-to) 100%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── ANIMATED BG PATTERN ── */
+body::after {
+  content:'';
+  position: fixed; bottom:0; left:0; right:0; height:35vh;
+  pointer-events: none; z-index: 0;
+  opacity: .6;
+}
+
+/* Boca del Río waves */
+body.prop-bocadelrio::after {
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 Q180 20 360 60 Q540 100 720 60 Q900 20 1080 60 Q1260 100 1440 60 L1440 120 L0 120Z' fill='rgba(26,166,183,0.06)'/%3E%3Cpath d='M0 80 Q180 45 360 80 Q540 115 720 80 Q900 45 1080 80 Q1260 115 1440 80 L1440 120 L0 120Z' fill='rgba(26,166,183,0.035)'/%3E%3C/svg%3E") bottom/100% auto no-repeat;
+}
+
+/* Xalapa mountains */
+body.prop-xalapa::after {
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 L180 50 L360 90 L540 30 L720 70 L900 20 L1080 65 L1260 40 L1440 80 L1440 120Z' fill='rgba(74,158,107,0.07)'/%3E%3Cpath d='M0 120 L200 70 L400 100 L600 55 L800 85 L1000 45 L1200 75 L1440 60 L1440 120Z' fill='rgba(74,158,107,0.04)'/%3E%3C/svg%3E") bottom/100% auto no-repeat;
+}
+
+.page {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  display: flex; flex-direction: column; align-items: center;
+}
+@media(min-width:640px){ .page{ padding: 3rem 1.5rem 5rem; } }
+
+/* ═══════════════════════════
+   PROPERTY BANNER
+═══════════════════════════ */
+.prop-banner {
+  width: 100%; max-width: 760px;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: .8rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.prop-banner-left {
+  display: flex; align-items: center; gap: .7rem;
+}
+.prop-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: .58rem; letter-spacing: .18em; text-transform: uppercase;
+  padding: .28em .85em; border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--accent1);
+  background: rgba(255,255,255,.02);
+}
+.prop-name-banner {
+  font-size: .88rem; font-weight: 600; color: var(--sand);
+}
+.prop-address-banner {
+  font-size: .72rem; color: var(--muted);
+}
+.prop-badge-right {
+  font-family: 'DM Mono', monospace;
+  font-size: .56rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent3);
+  border: 1px solid rgba(255,200,80,.18);
+  padding: .28em .8em; border-radius: 20px;
+  background: rgba(255,200,80,.04);
+}
+
+/* Not found banner */
+.prop-not-found {
+  width: 100%; max-width: 760px;
+  margin-bottom: 2rem;
+  background: rgba(232,90,74,.07);
+  border: 1px solid rgba(232,90,74,.25);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  display: none;
+  align-items: flex-start; gap: 1rem;
+}
+.prop-not-found.show { display: flex; }
+.prop-not-found p { font-size: .88rem; color: rgba(242,232,213,.7); line-height: 1.6; }
+.prop-not-found strong { color: #f09080; }
+
+/* ── HEADER ── */
+.form-header {
+  width:100%; max-width:760px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.header-logo {
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin-bottom: 1.8rem; text-decoration: none;
+}
+.logo-mark {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--accent1), var(--deep));
+  border-radius: 10px;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 1.1rem;
+  box-shadow: 0 0 20px rgba(255,255,255,.06);
+}
+.logo-text { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; color:var(--sand); }
+.logo-text span { color: var(--accent1); }
+
+.form-header h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(1.9rem,6vw,3rem);
+  font-weight: 300; line-height: 1.15; margin-bottom: .7rem;
+}
+.form-header h1 em { font-style:italic; color:var(--accent1); }
+.form-header p { font-size:.92rem; color:var(--muted); line-height:1.7; max-width:520px; margin:0 auto; }
+
+.legal-badge {
+  display: inline-flex; align-items:center; gap:.5rem;
+  margin-top: 1rem;
+  font-family:'DM Mono',monospace; font-size:.58rem; letter-spacing:.15em; text-transform:uppercase;
+  color: var(--accent3);
+  border: 1px solid rgba(255,200,80,.2);
+  padding: .38em 1em; border-radius:20px;
+  background: rgba(255,200,80,.04);
+}
+
+/* ── PROGRESS ── */
+.progress-wrap { width:100%; max-width:760px; margin-bottom:2.5rem; }
+.progress-steps { display:flex; align-items:center; justify-content:space-between; position:relative; }
+.progress-steps::before {
+  content:''; position:absolute;
+  top:18px; left:18px; right:18px; height:1px;
+  background: var(--border); z-index:0;
+}
+.progress-fill {
+  position:absolute; top:18px; left:18px; height:1px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  z-index:1; transition:width .5s ease; width:0%;
+}
+.step-dot { display:flex; flex-direction:column; align-items:center; gap:.5rem; position:relative; z-index:2; cursor:pointer; }
+.dot-circle {
+  width:36px; height:36px; border-radius:50%;
+  border:2px solid var(--border); background:var(--deep);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Mono',monospace; font-size:.62rem; color:var(--muted);
+  transition:all .3s;
+}
+.dot-circle.active { border-color:var(--accent1); background:rgba(255,255,255,.06); color:var(--accent1); box-shadow:0 0 14px rgba(255,255,255,.07); }
+.dot-circle.done   { border-color:var(--seafoam); background:rgba(126,203,161,.12); color:var(--seafoam); }
+.dot-label { font-family:'DM Mono',monospace; font-size:.5rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:center; max-width:66px; line-height:1.3; }
+.dot-label.active { color:var(--accent1); }
+.dot-label.done   { color:var(--seafoam); }
+
+/* ── FORM CARD ── */
+.form-card {
+  width:100%; max-width:760px;
+  background: var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:20px; overflow:hidden;
+  backdrop-filter:blur(12px);
+  box-shadow: 0 40px 80px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.02), inset 0 1px 0 rgba(255,255,255,.03);
+}
+.card-section { display:none; padding:2.2rem 1.5rem; animation:sectionIn .4s ease forwards; }
+.card-section.active { display:block; }
+@keyframes sectionIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@media(min-width:640px){ .card-section{ padding:2.8rem; } }
+
+.section-title-bar { display:flex; align-items:center; gap:.9rem; margin-bottom:2rem; padding-bottom:1.2rem; border-bottom:1px solid var(--border); }
+.section-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0; }
+.icon-1 { background:rgba(255,255,255,.04); border:1px solid var(--border); }
+.icon-2 { background:rgba(255,255,255,.04); border:1px solid rgba(255,200,80,.15); }
+.section-heading h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.3rem,3.5vw,1.7rem); font-weight:400; }
+.section-heading p  { font-size:.8rem; color:var(--muted); margin-top:.15rem; }
+
+/* ── FORM FIELDS ── */
+.form-grid { display:grid; grid-template-columns:1fr; gap:1.2rem; }
+@media(min-width:500px){ .form-grid{ grid-template-columns:1fr 1fr; } .span-2{ grid-column:span 2; } }
+
+.field { display:flex; flex-direction:column; gap:.42rem; }
+
+label {
+  font-family:'DM Mono',monospace; font-size:.58rem; letter-spacing:.15em;
+  text-transform:uppercase; color:rgba(242,232,213,.52);
+  display:flex; align-items:center; gap:.4rem; flex-wrap:wrap;
+}
+label .req { color:var(--accent2); }
+label .tip { font-size:.54rem; color:rgba(255,255,255,.25); font-style:normal; letter-spacing:0; text-transform:none; font-family:'Lato',sans-serif; }
+
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea {
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px;
+  padding:.82rem .95rem; color:var(--sand); font-family:'Lato',sans-serif; font-size:.88rem;
+  width:100%; transition:border-color .25s, box-shadow .25s; -webkit-appearance:none; appearance:none; outline:none;
+}
+input::placeholder,textarea::placeholder { color:rgba(242,232,213,.2); }
+input:focus,select:focus,textarea:focus { border-color:var(--accent1); box-shadow:0 0 0 3px rgba(255,255,255,.05); }
+input.error,select.error,textarea.error { border-color:var(--error); box-shadow:0 0 0 3px rgba(232,90,74,.1); }
+input.valid { border-color:rgba(126,203,161,.4); }
+select {
+  background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(180,180,180,0.5)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.5rem; cursor:pointer;
+}
+select option { background:#0a2535; color:var(--sand); }
+textarea { resize:vertical; min-height:80px; line-height:1.6; }
+
+.field-hint  { font-size:.7rem; color:rgba(242,232,213,.28); line-height:1.5; }
+.field-error { font-size:.7rem; color:var(--error); display:none; }
+.field-error.show { display:block; }
+
+/* ── FILE UPLOAD ── */
+.file-upload {
+  border:2px dashed var(--border); border-radius:12px; padding:1.8rem;
+  text-align:center; cursor:pointer; transition:all .3s; position:relative;
+  background:rgba(255,255,255,.01);
+}
+.file-upload:hover { border-color:var(--accent1); background:rgba(255,255,255,.03); }
+.file-upload.has-file { border-color:rgba(126,203,161,.4); background:rgba(126,203,161,.04); }
+.file-upload input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.upload-icon { font-size:1.8rem; margin-bottom:.5rem; display:block; }
+.upload-title { font-size:.88rem; font-weight:600; color:var(--sand); margin-bottom:.25rem; }
+.upload-sub   { font-size:.75rem; color:var(--muted); margin-bottom:.4rem; }
+.upload-formats { font-family:'DM Mono',monospace; font-size:.52rem; letter-spacing:.1em; color:rgba(255,255,255,.2); text-transform:uppercase; }
+.file-preview { display:none; align-items:center; gap:.7rem; margin-top:.9rem; padding:.65rem .9rem;
+  background:rgba(126,203,161,.07); border:1px solid rgba(126,203,161,.2); border-radius:8px; }
+.file-preview.show { display:flex; }
+.file-preview span { font-size:.8rem; color:var(--seafoam); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.file-remove { background:none; border:none; color:var(--error); cursor:pointer; font-size:1rem; padding:.2rem; flex-shrink:0; }
+
+/* ── COUNTERS ── */
+.counter-field { display:flex; align-items:center; gap:.9rem; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:.6rem 1rem; }
+.counter-btn { width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--accent1); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; flex-shrink:0; }
+.counter-btn:hover { background:rgba(255,255,255,.08); border-color:var(--accent1); }
+.counter-val { font-family:'DM Mono',monospace; font-size:1.25rem; color:var(--sand); min-width:1.8rem; text-align:center; font-weight:500; }
+.counter-label { font-size:.8rem; color:var(--muted); flex:1; }
+
+/* ── CHECK / RADIO ── */
+.check-group,.radio-group { display:flex; flex-direction:column; gap:.7rem; }
+.check-item,.radio-item { display:flex; align-items:flex-start; gap:.8rem; cursor:pointer; }
+.check-item input[type=checkbox],.radio-item input[type=radio] { width:18px; height:18px; border-radius:4px; border:1px solid var(--border); background:var(--input-bg); flex-shrink:0; margin-top:2px; cursor:pointer; accent-color:var(--accent1); padding:0; }
+.radio-item input[type=radio] { border-radius:50%; }
+.check-label,.radio-label { font-size:.86rem; color:rgba(242,232,213,.72); line-height:1.55; cursor:pointer; }
+.check-label strong,.radio-label strong { color:var(--sand); font-weight:600; }
+
+/* ── INFO BOX ── */
+.info-box { background:rgba(255,200,80,.05); border:1px solid rgba(255,200,80,.18); border-radius:10px; padding:.95rem 1.1rem; display:flex; gap:.85rem; align-items:flex-start; margin-bottom:1.5rem; }
+.info-box.blue { background:rgba(255,255,255,.03); border-color:var(--border); }
+.info-box-icon { font-size:1rem; flex-shrink:0; margin-top:2px; }
+.info-box-text { font-size:.8rem; color:rgba(242,232,213,.68); line-height:1.65; }
+.info-box-text strong { color:var(--accent3); }
+.info-box.blue .info-box-text strong { color:var(--accent1); }
+
+.divider { border:none; border-top:1px solid var(--border); margin:1.6rem 0; }
+
+/* ── CARD FOOTER ── */
+.card-footer {
+  padding:1.4rem 1.5rem 1.8rem;
+  border-top:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
+  background:rgba(0,0,0,.15);
+}
+@media(min-width:640px){ .card-footer{ padding:1.4rem 2.8rem 1.8rem; } }
+
+.btn-back { font-family:'DM Mono',monospace; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; padding:.82rem 1.7rem; background:transparent; border:1px solid rgba(242,232,213,.15); color:var(--muted); border-radius:6px; cursor:pointer; transition:all .2s; }
+.btn-back:hover { border-color:var(--sand); color:var(--sand); }
+.btn-next { font-family:'DM Mono',monospace; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; padding:.85rem 2rem; background:var(--accent2); border:none; color:#fff; border-radius:6px; cursor:pointer; transition:all .2s; clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); box-shadow:0 4px 18px rgba(0,0,0,.3); }
+.btn-next:hover { transform:translateY(-1px); filter:brightness(1.1); }
+.btn-submit { font-family:'DM Mono',monospace; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; padding:.85rem 2.2rem; background:linear-gradient(135deg, var(--accent1), color-mix(in srgb,var(--accent1) 70%,#000)); border:none; color:#fff; border-radius:6px; cursor:pointer; transition:all .2s; box-shadow:0 4px 18px rgba(0,0,0,.3); }
+.btn-submit:hover { transform:translateY(-1px); filter:brightness(1.1); }
+.step-indicator { font-family:'DM Mono',monospace; font-size:.56rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
+
+@media(max-width:499px){
+  .card-footer { flex-direction:column-reverse; }
+  .btn-back,.btn-next,.btn-submit { width:100%; text-align:center; }
+  .step-indicator { order:-1; }
+}
+
+/* ── SUCCESS ── */
+.success-screen { display:none; padding:3.5rem 2rem; text-align:center; }
+.success-screen.show { display:block; animation:sectionIn .6s ease forwards; }
+.success-icon { width:76px; height:76px; border-radius:50%; background:rgba(126,203,161,.12); border:2px solid rgba(126,203,161,.35); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 1.8rem; box-shadow:0 0 40px rgba(126,203,161,.15); animation:successPop .5s .2s ease both; }
+@keyframes successPop { from{transform:scale(.6);opacity:0} to{transform:scale(1);opacity:1} }
+.success-screen h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,5vw,2.5rem); font-weight:300; margin-bottom:.9rem; }
+.success-screen h2 em { font-style:italic; color:var(--seafoam); }
+.success-screen p { font-size:.93rem; color:var(--muted); line-height:1.7; max-width:460px; margin:0 auto 1.8rem; }
+.folio-badge { display:inline-block; font-family:'DM Mono',monospace; font-size:.88rem; letter-spacing:.2em; color:var(--accent1); background:rgba(255,255,255,.04); border:1px solid var(--border); padding:.75rem 1.8rem; border-radius:8px; margin-bottom:1.8rem; }
+
+/* ── LEGAL ── */
+.legal-notice { width:100%; max-width:760px; margin-top:2rem; font-size:.7rem; color:rgba(242,232,213,.25); line-height:1.75; text-align:center; }
+.legal-notice strong { color:rgba(242,232,213,.38); }
+
+/* ── SCROLL HINT ── */
+.scroll-hint { font-family:'DM Mono',monospace; font-size:.52rem; letter-spacing:.14em; color:rgba(255,255,255,.22); text-transform:uppercase; margin-top:.6rem; display:block; }
+@media(min-width:700px){ .scroll-hint{ display:none; } }
+
+/* ── SUB SECTION HEADER ── */
+.sub-header { display:flex; align-items:center; gap:.7rem; margin-bottom:1.3rem; }
+.sub-header h3 { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:400; }
+.sub-header p { font-size:.75rem; color:var(--muted); }
+</style>
+</head>
+<body class="prop-default">
+
+<div class="page">
+
+  <!-- PROPERTY BANNER — populated by JS -->
+  <div class="prop-banner" id="propBanner" style="display:none">
+    <div class="prop-banner-left">
+      <div class="prop-pill" id="bannerTag">—</div>
+      <div>
+        <div class="prop-name-banner" id="bannerName">—</div>
+        <div class="prop-address-banner" id="bannerAddress">—</div>
+      </div>
+    </div>
+    <div class="prop-badge-right" id="bannerLegal">—</div>
+  </div>
+
+  <!-- NOT FOUND WARNING -->
+  <div class="prop-not-found" id="propNotFound">
+    <span style="font-size:1.4rem">⚠️</span>
+    <p><strong>Propiedad no encontrada.</strong> El enlace que recibiste no incluye una propiedad válida. Por favor contacta al arrendador para obtener el link correcto.</p>
+  </div>
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <a class="header-logo">
+      <div class="logo-mark" id="logoMark">🌊</div>
+      <div class="logo-text">Mar<span>Host</span></div>
+    </a>
+    <h1>Registro de <em>Huésped</em></h1>
+    <p id="headerDesc">Completa tu registro para confirmar la reservación. Tus datos están protegidos conforme a la legislación vigente.</p>
+    <div class="legal-badge" id="legalBadge">⚖️ &nbsp;Cargando legislación...</div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-steps" id="progressSteps">
+      <div class="progress-fill" id="progressFill"></div>
+      <div class="step-dot" onclick="goStep(0)">
+        <div class="dot-circle active" id="dot0">01</div>
+        <div class="dot-label active" id="lbl0">Datos<br>Personales</div>
+      </div>
+      <div class="step-dot" onclick="goStep(1)">
+        <div class="dot-circle" id="dot1">02</div>
+        <div class="dot-label" id="lbl1">Identificación</div>
+      </div>
+      <div class="step-dot" onclick="goStep(2)">
+        <div class="dot-circle" id="dot2">03</div>
+        <div class="dot-label" id="lbl2">Estancia &<br>Ocupantes</div>
+      </div>
+      <div class="step-dot" onclick="goStep(3)">
+        <div class="dot-circle" id="dot3">04</div>
+        <div class="dot-label" id="lbl3">Vehículo &<br>Emergencia</div>
+      </div>
+      <div class="step-dot" onclick="goStep(4)">
+        <div class="dot-circle" id="dot4">05</div>
+        <div class="dot-label" id="lbl4">Acuerdos &<br>Firma</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="form-card" id="formCard">
+
+    <!-- ══ SEC 1: DATOS PERSONALES ══ -->
+    <div class="card-section active" id="sec0">
+      <div class="section-title-bar">
+        <div class="section-icon icon-1">👤</div>
+        <div class="section-heading">
+          <h2>Datos Personales</h2>
+          <p>Información del huésped titular de la reservación</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Nombre(s) <span class="req">*</span></label>
+          <input type="text" id="nombre" placeholder="Ej. María Fernanda" />
+          <div class="field-error" id="err-nombre">Este campo es obligatorio</div>
+        </div>
+        <div class="field">
+          <label>Apellido Paterno <span class="req">*</span></label>
+          <input type="text" id="apellidoP" placeholder="Ej. Rodríguez" />
+          <div class="field-error" id="err-apellidoP">Requerido</div>
+        </div>
+        <div class="field">
+          <label>Apellido Materno</label>
+          <input type="text" id="apellidoM" placeholder="Ej. López" />
+        </div>
+        <div class="field">
+          <label>Fecha de Nacimiento <span class="req">*</span></label>
+          <input type="date" id="fechaNac" />
+          <div class="field-hint">Debes ser mayor de 18 años</div>
+          <div class="field-error" id="err-fechaNac">Debes ser mayor de 18 años</div>
+        </div>
+        <div class="field">
+          <label>Sexo <span class="req">*</span></label>
+          <select id="sexo">
+            <option value="">— Selecciona —</option>
+            <option>Femenino</option><option>Masculino</option>
+            <option>No binario</option><option>Prefiero no decir</option>
+          </select>
+          <div class="field-error" id="err-sexo">Selecciona una opción</div>
+        </div>
+        <div class="field">
+          <label>Nacionalidad <span class="req">*</span></label>
+          <select id="nacionalidad">
+            <option value="">— Selecciona —</option>
+            <option>Mexicana</option><option>Estadounidense</option>
+            <option>Canadiense</option><option>Española</option><option>Otra</option>
+          </select>
+          <div class="field-error" id="err-nacionalidad">Selecciona una opción</div>
+        </div>
+        <div class="field span-2">
+          <label>Correo Electrónico <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="correo@ejemplo.com" />
+          <div class="field-error" id="err-email">Ingresa un correo válido</div>
+        </div>
+        <div class="field">
+          <label>Teléfono Celular <span class="req">*</span> <span class="tip">incluye LADA</span></label>
+          <input type="tel" id="telefono" placeholder="+52 000 000 0000" />
+          <div class="field-error" id="err-telefono">Ingresa un teléfono válido</div>
+        </div>
+        <div class="field">
+          <label>WhatsApp / Teléfono Alternativo</label>
+          <input type="tel" id="telefonoAlt" placeholder="+52 000 000 0000" />
+        </div>
+        <div class="field span-2">
+          <label>Dirección de Residencia <span class="req">*</span></label>
+          <input type="text" id="direccion" placeholder="Calle, Número, Colonia" />
+          <div class="field-error" id="err-direccion">Este campo es obligatorio</div>
+        </div>
+        <div class="field">
+          <label>Ciudad <span class="req">*</span></label>
+          <input type="text" id="ciudad" placeholder="Ciudad de origen" />
+          <div class="field-error" id="err-ciudad">Requerido</div>
+        </div>
+        <div class="field">
+          <label>Estado / País <span class="req">*</span></label>
+          <input type="text" id="estado" placeholder="Ej. Nuevo León" />
+          <div class="field-error" id="err-estado">Requerido</div>
+        </div>
+        <div class="field"><label>Código Postal</label><input type="text" id="cp" placeholder="00000" maxlength="5" /></div>
+        <div class="field"><label>Ocupación / Profesión</label><input type="text" id="ocupacion" placeholder="Ej. Docente, Ingeniero..." /></div>
+      </div>
+    </div>
+
+    <!-- ══ SEC 2: IDENTIFICACIÓN ══ -->
+    <div class="card-section" id="sec1">
+      <div class="section-title-bar">
+        <div class="section-icon icon-2">🪪</div>
+        <div class="section-heading">
+          <h2>Identificación Oficial</h2>
+          <p id="sec1Desc">Requerido por normativa de hospedaje</p>
+        </div>
+      </div>
+      <div class="info-box" id="legalInfoBox">
+        <span class="info-box-icon">⚖️</span>
+        <div class="info-box-text" id="legalInfoText">Cargando información legal...</div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Tipo de Identificación <span class="req">*</span></label>
+          <select id="tipoId">
+            <option value="">— Selecciona —</option>
+            <option>INE / IFE</option><option>Pasaporte Mexicano</option>
+            <option>Pasaporte Extranjero</option><option>Cédula Profesional</option>
+            <option>Cartilla Militar</option><option>Forma Migratoria</option>
+          </select>
+          <div class="field-error" id="err-tipoId">Selecciona el tipo de ID</div>
+        </div>
+        <div class="field">
+          <label>Número de Identificación <span class="req">*</span></label>
+          <input type="text" id="numId" placeholder="Ej. ROML890312..." />
+          <div class="field-error" id="err-numId">Requerido</div>
+        </div>
+        <div class="field">
+          <label>Vigencia (Fecha Vencimiento) <span class="req">*</span></label>
+          <input type="date" id="vigenciaId" />
+          <div class="field-error" id="err-vigenciaId">La ID debe estar vigente</div>
+        </div>
+        <div class="field">
+          <label>CURP <span class="tip">solo mexicanos</span></label>
+          <input type="text" id="curp" placeholder="AAAA000000AAAAAA00" maxlength="18" style="text-transform:uppercase" />
+          <div class="field-hint">18 caracteres alfanuméricos</div>
+        </div>
+        <div class="field span-2">
+          <label>Foto Frontal de ID <span class="req">*</span></label>
+          <div class="file-upload" id="uploadFront">
+            <input type="file" id="fileFront" accept="image/*,.pdf" onchange="handleFile('fileFront','previewFront','uploadFront','nameFront')" />
+            <span class="upload-icon">📷</span>
+            <div class="upload-title">Parte frontal de tu identificación</div>
+            <div class="upload-sub">Arrastra o toca para seleccionar</div>
+            <div class="upload-formats">JPG · PNG · HEIC · PDF · Máx. 10MB</div>
+          </div>
+          <div class="file-preview" id="previewFront"><span id="nameFront">—</span><button class="file-remove" onclick="removeFile('fileFront','previewFront','uploadFront')">✕</button></div>
+          <div class="field-error" id="err-fileFront">Sube la fotografía del frente de tu ID</div>
+        </div>
+        <div class="field span-2">
+          <label>Foto Trasera de ID <span class="tip">si aplica</span></label>
+          <div class="file-upload" id="uploadBack">
+            <input type="file" id="fileBack" accept="image/*,.pdf" onchange="handleFile('fileBack','previewBack','uploadBack','nameBack')" />
+            <span class="upload-icon">🔄</span>
+            <div class="upload-title">Parte trasera (opcional para pasaporte)</div>
+            <div class="upload-sub">Arrastra o toca para seleccionar</div>
+            <div class="upload-formats">JPG · PNG · HEIC · PDF · Máx. 10MB</div>
+          </div>
+          <div class="file-preview" id="previewBack"><span id="nameBack">—</span><button class="file-remove" onclick="removeFile('fileBack','previewBack','uploadBack')">✕</button></div>
+        </div>
+        <div class="field span-2">
+          <label>Selfie con Identificación <span class="req">*</span> <span class="tip">estándar Airbnb / Vrbo</span></label>
+          <div class="file-upload" id="uploadSelfie">
+            <input type="file" id="fileSelfie" accept="image/*" capture="user" onchange="handleFile('fileSelfie','previewSelfie','uploadSelfie','nameSelfie')" />
+            <span class="upload-icon">🤳</span>
+            <div class="upload-title">Selfie sosteniendo tu identificación</div>
+            <div class="upload-sub">Requerido por Airbnb y plataformas de renta vacacional</div>
+            <div class="upload-formats">JPG · PNG · HEIC · Máx. 10MB</div>
+          </div>
+          <div class="file-preview" id="previewSelfie"><span id="nameSelfie">—</span><button class="file-remove" onclick="removeFile('fileSelfie','previewSelfie','uploadSelfie')">✕</button></div>
+          <div class="field-error" id="err-fileSelfie">La selfie con ID es obligatoria</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SEC 3: ESTANCIA Y OCUPANTES ══ -->
+    <div class="card-section" id="sec2">
+      <div class="section-title-bar">
+        <div class="section-icon icon-1">📅</div>
+        <div class="section-heading">
+          <h2>Estancia y Ocupantes</h2>
+          <p id="sec2Desc">Detalles de tu visita</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Check-in <span class="req">*</span></label>
+          <input type="date" id="checkin" />
+          <div class="field-error" id="err-checkin">Selecciona fecha de llegada</div>
+        </div>
+        <div class="field">
+          <label>Check-out <span class="req">*</span></label>
+          <input type="date" id="checkout" />
+          <div class="field-error" id="err-checkout">Selecciona fecha de salida</div>
+        </div>
+        <div class="field">
+          <label>Hora estimada de llegada <span class="req">*</span></label>
+          <select id="horaLlegada">
+            <option value="">— Selecciona —</option>
+            <option>Antes de las 12:00 pm</option><option>12:00 pm – 3:00 pm</option>
+            <option>3:00 pm – 6:00 pm</option><option>6:00 pm – 9:00 pm</option>
+            <option>Después de las 9:00 pm</option>
+          </select>
+          <div class="field-error" id="err-horaLlegada">Selecciona una hora</div>
+        </div>
+        <div class="field">
+          <label>Motivo de visita <span class="req">*</span></label>
+          <select id="motivoVisita">
+            <option value="">— Selecciona —</option>
+            <option>Vacaciones / Turismo</option><option>Trabajo / Negocios</option>
+            <option>Visita familiar</option><option>Evento social</option>
+            <option>Congreso / Conferencia</option><option>Luna de miel / Aniversario</option>
+            <option>Otro</option>
+          </select>
+          <div class="field-error" id="err-motivoVisita">Selecciona el motivo</div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="sub-header">
+        <div class="section-icon icon-1" style="width:36px;height:36px;font-size:1rem">👥</div>
+        <div>
+          <h3>Número de Ocupantes</h3>
+          <p class="field-hint" id="capacidadHint">Capacidad máxima del departamento</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Adultos (18+ años) <span class="req">*</span></label>
+          <div class="counter-field"><button class="counter-btn" onclick="counter('adultos',-1)">−</button><span class="counter-val" id="val-adultos">1</span><span class="counter-label">adulto(s)</span><button class="counter-btn" onclick="counter('adultos',1)">+</button></div>
+          <input type="hidden" id="adultos" value="1" />
+        </div>
+        <div class="field">
+          <label>Menores (0–17 años)</label>
+          <div class="counter-field"><button class="counter-btn" onclick="counter('menores',-1)">−</button><span class="counter-val" id="val-menores">0</span><span class="counter-label">menor(es)</span><button class="counter-btn" onclick="counter('menores',1)">+</button></div>
+          <input type="hidden" id="menores" value="0" />
+        </div>
+        <div class="field">
+          <label>Mascotas <span class="tip">previo acuerdo</span></label>
+          <div class="counter-field"><button class="counter-btn" onclick="counter('mascotas',-1)">−</button><span class="counter-val" id="val-mascotas">0</span><span class="counter-label">mascota(s)</span><button class="counter-btn" onclick="counter('mascotas',1)">+</button></div>
+          <input type="hidden" id="mascotas" value="0" />
+        </div>
+        <div class="field">
+          <label>Total personas</label>
+          <div class="counter-field" style="justify-content:center;border-color:rgba(255,255,255,.1)">
+            <span class="counter-val" id="val-total" style="font-size:1.5rem;color:var(--accent1)">1</span>
+            <span class="counter-label" id="maxLabel">de ? máx.</span>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <p style="font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,232,213,.3);margin-bottom:1rem">Acompañante principal (si aplica)</p>
+      <div class="form-grid">
+        <div class="field"><label>Nombre del acompañante</label><input type="text" id="acompNombre" placeholder="Nombre completo" /></div>
+        <div class="field">
+          <label>Relación con el titular</label>
+          <select id="acompRelacion">
+            <option value="">— Selecciona —</option>
+            <option>Cónyuge / Pareja</option><option>Familiar</option><option>Amigo/a</option><option>Colega</option><option>Otro</option>
+          </select>
+        </div>
+        <div class="field"><label>Teléfono</label><input type="tel" id="acompTel" placeholder="+52 000 000 0000" /></div>
+        <div class="field"><label>Número de ID</label><input type="text" id="acompId" placeholder="Número de identificación" /></div>
+      </div>
+    </div>
+
+    <!-- ══ SEC 4: VEHÍCULO & EMERGENCIA ══ -->
+    <div class="card-section" id="sec3">
+      <div class="section-title-bar">
+        <div class="section-icon icon-2">🚗</div>
+        <div class="section-heading">
+          <h2>Vehículo y Emergencia</h2>
+          <p id="sec3Desc">Registro vehicular y contacto de emergencia</p>
+        </div>
+      </div>
+      <div class="info-box blue" id="vehiculoInfoBox">
+        <span class="info-box-icon">ℹ️</span>
+        <div class="info-box-text" id="vehiculoInfoText">Cargando...</div>
+      </div>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label>¿Llega en vehículo propio?</label>
+          <div class="radio-group" style="flex-direction:row;gap:2rem">
+            <label class="radio-item"><input type="radio" name="tieneVehiculo" value="si" onchange="toggleVehiculo(true)" /><span class="radio-label"><strong>Sí</strong></span></label>
+            <label class="radio-item"><input type="radio" name="tieneVehiculo" value="no" onchange="toggleVehiculo(false)" checked /><span class="radio-label"><strong>No</strong></span></label>
+          </div>
+        </div>
+        <div id="vehiculoFields" style="display:none;grid-column:1/-1">
+          <div class="form-grid">
+            <div class="field"><label>Marca</label><input type="text" id="vehiculoMarca" placeholder="Ej. Nissan" /></div>
+            <div class="field"><label>Modelo</label><input type="text" id="vehiculoModelo" placeholder="Ej. Versa" /></div>
+            <div class="field"><label>Color</label><input type="text" id="vehiculoColor" placeholder="Ej. Blanco" /></div>
+            <div class="field"><label>Año</label><input type="number" id="vehiculoAnio" placeholder="Ej. 2020" min="1990" max="2026" /></div>
+            <div class="field"><label>Placas <span class="req">*</span></label><input type="text" id="vehiculoPlacas" placeholder="ABC-123-D" style="text-transform:uppercase" /></div>
+            <div class="field">
+              <label>Estado de Placas</label>
+              <select id="vehiculoEstado">
+                <option value="">— Selecciona —</option>
+                <option>Veracruz</option><option>CDMX</option><option>Jalisco</option>
+                <option>Nuevo León</option><option>Puebla</option><option>Otro estado</option><option>Extranjero</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="sub-header">
+        <div class="section-icon icon-1" style="width:36px;height:36px;font-size:1rem">🆘</div>
+        <div>
+          <h3>Contacto de Emergencia</h3>
+          <p class="field-hint">Requerido por normativa de hospedaje en México</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Nombre completo <span class="req">*</span></label><input type="text" id="emergNombre" placeholder="Nombre del contacto" /><div class="field-error" id="err-emergNombre">Requerido</div></div>
+        <div class="field">
+          <label>Parentesco <span class="req">*</span></label>
+          <select id="emergParentesco">
+            <option value="">— Selecciona —</option>
+            <option>Padre / Madre</option><option>Cónyuge / Pareja</option><option>Hermano/a</option>
+            <option>Hijo/a</option><option>Otro familiar</option><option>Amigo/a</option>
+          </select>
+          <div class="field-error" id="err-emergParentesco">Selecciona el parentesco</div>
+        </div>
+        <div class="field"><label>Teléfono <span class="req">*</span></label><input type="tel" id="emergTel" placeholder="+52 000 000 0000" /><div class="field-error" id="err-emergTel">Ingresa un teléfono válido</div></div>
+        <div class="field"><label>Ciudad del contacto</label><input type="text" id="emergCiudad" placeholder="Ej. Monterrey, NL" /></div>
+      </div>
+    </div>
+
+    <!-- ══ SEC 5: ACUERDOS & FIRMA ══ -->
+    <div class="card-section" id="sec4">
+      <div class="section-title-bar">
+        <div class="section-icon icon-2">📋</div>
+        <div class="section-heading">
+          <h2>Reglamento y Acuerdos</h2>
+          <p>Lee y acepta los términos antes de completar el registro</p>
+        </div>
+      </div>
+      <div class="info-box" id="propInfoBox">
+        <span class="info-box-icon">🏠</span>
+        <div class="info-box-text" id="propInfoText">Cargando información de la propiedad...</div>
+      </div>
+      <div class="check-group" style="margin-bottom:2rem">
+        <label class="check-item"><input type="checkbox" id="acuFumar" /><span class="check-label"><strong>🚭 No fumadores:</strong> Prohibido fumar dentro del departamento. Cargo adicional de $2,000 MXN por incumplimiento.</span></label>
+        <label class="check-item"><input type="checkbox" id="acuRuido" /><span class="check-label" id="acuRuidoTxt"><strong>🔇 Control de ruido:</strong> No se permiten fiestas o eventos sin autorización. Silencio a partir de las 10:00 pm.</span></label>
+        <label class="check-item"><input type="checkbox" id="acuMascotas" /><span class="check-label"><strong>🐾 Mascotas:</strong> Solo se permiten con autorización previa. Cargo adicional según acuerdo.</span></label>
+        <label class="check-item"><input type="checkbox" id="acuDanios" /><span class="check-label" id="acuDaniosTxt"><strong>🔑 Depósito de garantía:</strong> El huésped es responsable de daños a instalaciones.</span></label>
+        <label class="check-item"><input type="checkbox" id="acuOcupantes" /><span class="check-label"><strong>👥 Ocupantes declarados:</strong> Solo pernoctarán las personas registradas en este formulario.</span></label>
+        <label class="check-item"><input type="checkbox" id="acuCancelacion" /><span class="check-label"><strong>📅 Política de cancelación:</strong> Cancelaciones con menos de 48 horas no son reembolsables. Previas: 80% de reembolso.</span></label>
+      </div>
+      <hr class="divider">
+      <p style="font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,232,213,.3);margin-bottom:1.1rem">Protección de Datos Personales</p>
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" id="privacidad" />
+          <span class="check-label"><strong>Aviso de Privacidad (LFPDPPP) <span style="color:var(--accent2)">*</span></strong><br>
+          He leído y acepto el Aviso de Privacidad. Mis datos serán usados exclusivamente para el registro de hospedaje y reportes obligatorios ante <span id="autoridadNombre">autoridades turísticas</span>, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="veracidad" />
+          <span class="check-label"><strong>Declaración de veracidad <span style="color:var(--accent2)">*</span></strong><br>
+          Declaro bajo protesta de decir verdad que la información es correcta y auténtica. Estoy consciente que datos falsos conllevan responsabilidades conforme al Código Penal Federal.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="marketing" />
+          <span class="check-label">Acepto recibir información sobre disponibilidades y promociones del departamento. <span style="color:var(--muted);font-size:.8rem">(opcional)</span></span>
+        </label>
+      </div>
+      <div class="field-error" id="err-acuerdos" style="margin-top:1rem;font-size:.78rem">Debes aceptar todos los acuerdos obligatorios y el aviso de privacidad.</div>
+      <hr class="divider">
+      <div class="field">
+        <label>Firma Electrónica — Nombre completo <span class="req">*</span></label>
+        <input type="text" id="firma" placeholder="Escribe tu nombre completo como firma digital" />
+        <div class="field-hint">Al escribir tu nombre confirmas que la información es verídica y aceptas el reglamento.</div>
+        <div class="field-error" id="err-firma">La firma electrónica es obligatoria</div>
+      </div>
+    </div>
+
+    <!-- ══ SUCCESS ══ -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✅</div>
+      <h2>¡Registro <em>completado!</em></h2>
+      <p id="successMsg">Tu información ha sido recibida y verificada. Recibirás un correo de confirmación con los detalles de tu estancia.</p>
+      <div class="folio-badge" id="folioNum">FOLIO: MH-2026-0000</div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:1.5rem">Guarda este folio. Será solicitado al hacer check-in.</p>
+      <button class="btn-next" onclick="window.print()">🖨️ &nbsp;Imprimir comprobante</button>
+    </div>
+
+    <!-- FOOTER NAV -->
+    <div class="card-footer" id="cardFooter">
+      <span class="step-indicator" id="stepIndicator">Paso 1 de 5</span>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <button class="btn-back" id="btnBack" style="display:none" onclick="prevStep()">← Anterior</button>
+        <button class="btn-next" id="btnNext" onclick="nextStep()">Continuar →</button>
+        <button class="btn-submit" id="btnSubmit" style="display:none" onclick="submitForm()">✓ &nbsp;Enviar Registro</button>
+      </div>
+    </div>
+  </div><!-- /form-card -->
+
+  <div class="legal-notice" id="legalNotice">Cargando información legal...</div>
+
+</div><!-- /page -->
+
+<script>
+/* ═══════════════════════════════════════════════════
+   PROPERTY CATALOG
+   → Aquí el backoffice inyectará o modificará objetos
+   → Cada propiedad tiene: meta, legal, ui, rules
+═══════════════════════════════════════════════════ */
+const PROPERTIES = {
+
+  bocadelrio: {
+    id: "bocadelrio",
+    cssClass: "prop-bocadelrio",
+    emoji: "🌊",
+    // ── Meta ──
+    name: "Depto. Malecón 4B",
+    address: "Blvd. Manuel Ávila Camacho, Boca del Río, Ver.",
+    city: "Boca del Río",
+    state: "Veracruz",
+    maxPersons: 6,
+    checkinTime: "3:00 pm",
+    checkoutTime: "12:00 pm",
+    depositAmount: "$5,000 MXN",
+
+    // ── Etiquetas personalizadas ──
+    ui: {
+      headerDesc: "Completa tu registro para confirmar la reservación del departamento en Boca del Río, Veracruz. Tus datos están protegidos bajo la LFPDPPP.",
+      sec2Desc:   "Detalles de tu visita al Puerto de Veracruz",
+      sec3Desc:   "Registro vehicular para acceso al condominio y contacto de emergencia",
+      capacidadHint: "Capacidad máxima del departamento: 6 personas",
+      vehiculoInfo: "<strong>Registro vehicular:</strong> Los fraccionamientos y condominios de Boca del Río requieren datos del vehículo para el acceso al estacionamiento y control de acceso.",
+      successMsg: "Tu información ha sido recibida. Recibirás confirmación por correo con los detalles de tu estancia en Boca del Río, Veracruz.",
+      acuRuido: "<strong>🔇 Control de ruido:</strong> El condominio opera en silencio a partir de las 10:00 pm. No se permiten eventos o fiestas sin autorización.",
+      acuDanios: "<strong>🔑 Depósito de garantía:</strong> El huésped es responsable de daños. El depósito cubre hasta $5,000 MXN.",
+    },
+
+    // ── Marco legal ──
+    legal: {
+      badge: "⚖️  LFPDPPP · NOM-010-TUR · SECTUR Veracruz · Municipio Boca del Río",
+      idInfoTitle: "Marco legal — Boca del Río, Veracruz",
+      idInfoBody: "<strong>Ley General de Turismo (Art. 61)</strong>, <strong>NOM-010-TUR-2001</strong> y el <strong>Reglamento de Establecimientos de Hospedaje del Municipio de Boca del Río</strong> obligan al registro de identidad de huéspedes. Los datos pueden ser requeridos por la Secretaría de Turismo del Estado de Veracruz (SECTURVER).",
+      autoridadNombre: "SECTUR Veracruz (SECTURVER) y el Municipio de Boca del Río",
+      notice: `Sus datos personales son tratados con confidencialidad conforme a la <strong>Ley Federal de Protección de Datos Personales en Posesión de Particulares (LFPDPPP)</strong>, la <strong>Ley General de Turismo</strong>, la <strong>NOM-010-TUR-2001</strong> y el <strong>Reglamento Municipal de Establecimientos de Hospedaje de Boca del Río, Veracruz</strong>. Los registros pueden ser requeridos por SECTURVER y el H. Ayuntamiento de Boca del Río. · Homi © 2026`,
+    }
+  },
+
+  xalapa: {
+    id: "xalapa",
+    cssClass: "prop-xalapa",
+    emoji: "🌿",
+    // ── Meta ──
+    name: "Depto. Brumosa 2A",
+    address: "Col. Zona Centro, Xalapa, Veracruz",
+    city: "Xalapa",
+    state: "Veracruz",
+    maxPersons: 4,
+    checkinTime: "2:00 pm",
+    checkoutTime: "11:00 am",
+    depositAmount: "$3,500 MXN",
+
+    // ── Etiquetas personalizadas ──
+    ui: {
+      headerDesc: "Completa tu registro para confirmar la reservación del departamento en Xalapa, Veracruz. Tus datos están protegidos bajo la LFPDPPP.",
+      sec2Desc:   "Detalles de tu visita a la Ciudad de las Flores",
+      sec3Desc:   "Registro vehicular para acceso al edificio y contacto de emergencia",
+      capacidadHint: "Capacidad máxima del departamento: 4 personas",
+      vehiculoInfo: "<strong>Registro vehicular:</strong> El edificio en la Zona Centro de Xalapa requiere datos del vehículo para el acceso al estacionamiento. Las calles del centro histórico tienen restricciones de circulación.",
+      successMsg: "Tu información ha sido recibida. Recibirás confirmación por correo con los detalles de tu estancia en Xalapa, Veracruz.",
+      acuRuido: "<strong>🔇 Control de ruido:</strong> El edificio y el Reglamento del Centro Histórico de Xalapa establecen silencio a partir de las 10:00 pm. No se permiten eventos sin autorización.",
+      acuDanios: "<strong>🔑 Depósito de garantía:</strong> El huésped es responsable de daños. El depósito cubre hasta $3,500 MXN.",
+    },
+
+    // ── Marco legal ──
+    legal: {
+      badge: "⚖️  LFPDPPP · NOM-010-TUR · SECTUR Veracruz · Municipio Xalapa",
+      idInfoTitle: "Marco legal — Xalapa, Veracruz",
+      idInfoBody: "<strong>Ley General de Turismo (Art. 61)</strong>, <strong>NOM-010-TUR-2001</strong>, el <strong>Reglamento de Establecimientos de Hospedaje del Municipio de Xalapa</strong> y la <strong>Ley de Turismo del Estado de Veracruz</strong> obligan al registro de identidad de huéspedes. Los datos pueden ser requeridos por SECTURVER y el H. Ayuntamiento de Xalapa.",
+      autoridadNombre: "SECTUR Veracruz (SECTURVER) y el H. Ayuntamiento de Xalapa",
+      notice: `Sus datos personales son tratados con confidencialidad conforme a la <strong>Ley Federal de Protección de Datos Personales en Posesión de Particulares (LFPDPPP)</strong>, la <strong>Ley General de Turismo</strong>, la <strong>NOM-010-TUR-2001</strong>, la <strong>Ley de Turismo del Estado de Veracruz</strong> y el <strong>Reglamento Municipal de Establecimientos de Hospedaje de Xalapa</strong>. Los registros pueden ser requeridos por SECTURVER y el H. Ayuntamiento de Xalapa. · Homi © 2026`,
+    }
+  }
+};
+
+/* ═══════════════════════════════════════════════════
+   BOOTSTRAP — leer ?prop= de la URL y aplicar config
+═══════════════════════════════════════════════════ */
+let PROP = null;
+let counts = { adultos:1, menores:0, mascotas:0 };
+
+function getParam(name){
+  return new URLSearchParams(window.location.search).get(name);
+}
+
+function applyProperty(propId){
+  const p = PROPERTIES[propId];
+
+  if(!p){
+    // Unknown prop
+    document.body.className = 'prop-default';
+    document.getElementById('propNotFound').classList.add('show');
+    document.getElementById('legalBadge').textContent = '⚖️  LFPDPPP · NOM-010-TUR · Legislación Veracruz';
+    document.getElementById('legalNotice').innerHTML = 'Sus datos personales son tratados conforme a la <strong>LFPDPPP</strong> y la <strong>NOM-010-TUR-2001</strong>. · Homi © 2026';
+    document.getElementById('legalInfoText').innerHTML = 'La <strong>Ley General de Turismo (Art. 61)</strong> y la <strong>NOM-010-TUR-2001</strong> obligan a los prestadores de servicios de hospedaje a registrar la identidad de sus huéspedes.';
+    document.getElementById('vehiculoInfoText').innerHTML = 'El registro vehicular puede ser requerido para el acceso al estacionamiento del inmueble.';
+    document.getElementById('propInfoText').innerHTML = 'Propiedad · Check-in 3:00 pm · Check-out 12:00 pm';
+    document.getElementById('maxLabel').textContent = 'de ? máx.';
+    return;
+  }
+
+  PROP = p;
+  document.body.className = p.cssClass;
+  document.title = `Homi · Registro · ${p.name}`;
+
+  // Logo
+  document.getElementById('logoMark').textContent = p.emoji;
+
+  // Banner
+  const banner = document.getElementById('propBanner');
+  banner.style.display = 'flex';
+  document.getElementById('bannerTag').textContent = p.city;
+  document.getElementById('bannerName').textContent = p.name;
+  document.getElementById('bannerAddress').textContent = p.address;
+  document.getElementById('bannerLegal').textContent = `${p.state} · Máx. ${p.maxPersons} pers.`;
+
+  // Header
+  document.getElementById('headerDesc').textContent = p.ui.headerDesc;
+  document.getElementById('legalBadge').textContent = p.legal.badge;
+
+  // Section 2 — ID legal box
+  document.getElementById('sec1Desc').textContent = 'Requerido por NOM-010-TUR y regulaciones de hospedaje en ' + p.city;
+  document.getElementById('legalInfoText').innerHTML = p.legal.idInfoBody;
+
+  // Section 3 — Estancia
+  document.getElementById('sec2Desc').textContent = p.ui.sec2Desc;
+  document.getElementById('capacidadHint').textContent = p.ui.capacidadHint;
+  document.getElementById('maxLabel').textContent = `de ${p.maxPersons} máx.`;
+
+  // Section 4 — Vehículo
+  document.getElementById('sec3Desc').textContent = p.ui.sec3Desc;
+  document.getElementById('vehiculoInfoText').innerHTML = p.ui.vehiculoInfo;
+
+  // Section 5 — Acuerdos
+  document.getElementById('propInfoText').innerHTML =
+    `<strong>${p.name}</strong> · ${p.address}<br>Capacidad máx. ${p.maxPersons} personas · Check-in ${p.checkinTime} · Check-out ${p.checkoutTime}`;
+  document.getElementById('acuRuidoTxt').innerHTML = p.ui.acuRuido;
+  document.getElementById('acuDaniosTxt').innerHTML = p.ui.acuDanios;
+
+  // Autoridad en aviso de privacidad
+  document.getElementById('autoridadNombre').textContent = p.legal.autoridadNombre;
+
+  // Success message
+  document.getElementById('successMsg').textContent = p.ui.successMsg;
+
+  // Legal notice footer
+  document.getElementById('legalNotice').innerHTML = p.legal.notice;
+}
+
+/* Run on load */
+(function(){
+  const propParam = getParam('prop') || getParam('propiedad') || getParam('id');
+  applyProperty(propParam);
+})();
+
+/* ═══════════════════════════════
+   MULTI-STEP NAVIGATION
+═══════════════════════════════ */
+let currentStep = 0;
+const totalSteps = 5;
+
+function updateProgress(){
+  const fill = (currentStep / (totalSteps-1)) * 100;
+  document.getElementById('progressFill').style.width = fill + '%';
+  for(let i=0;i<totalSteps;i++){
+    const dot = document.getElementById('dot'+i);
+    const lbl = document.getElementById('lbl'+i);
+    dot.className = 'dot-circle ' + (i<currentStep?'done':i===currentStep?'active':'');
+    lbl.className = 'dot-label '  + (i<currentStep?'done':i===currentStep?'active':'');
+    dot.innerHTML = i<currentStep ? '✓' : '0'+(i+1);
+  }
+  document.getElementById('stepIndicator').textContent = `Paso ${currentStep+1} de ${totalSteps}`;
+  document.getElementById('btnBack').style.display   = currentStep>0?'inline-block':'none';
+  document.getElementById('btnNext').style.display   = currentStep<totalSteps-1?'inline-block':'none';
+  document.getElementById('btnSubmit').style.display = currentStep===totalSteps-1?'inline-block':'none';
+}
+
+function goStep(n){
+  if(n>=currentStep) return;
+  document.getElementById('sec'+currentStep).classList.remove('active');
+  currentStep=n;
+  document.getElementById('sec'+currentStep).classList.add('active');
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextStep(){ if(!validateStep(currentStep)) return; if(currentStep>=totalSteps-1) return; document.getElementById('sec'+currentStep).classList.remove('active'); currentStep++; document.getElementById('sec'+currentStep).classList.add('active'); updateProgress(); window.scrollTo({top:0,behavior:'smooth'}); }
+function prevStep(){ if(currentStep<=0) return; document.getElementById('sec'+currentStep).classList.remove('active'); currentStep--; document.getElementById('sec'+currentStep).classList.add('active'); updateProgress(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ═══════════════════════════════
+   VALIDATION
+═══════════════════════════════ */
+function setErr(id,show){
+  const e=document.getElementById('err-'+id); if(e) e.classList.toggle('show',show);
+  const i=document.getElementById(id); if(i) i.classList.toggle('error',show);
+}
+function clrErr(id){ setErr(id,false); }
+
+function validateStep(step){
+  let ok=true;
+  if(step===0){
+    ['nombre','apellidoP','email','telefono','direccion','ciudad','estado'].forEach(f=>{
+      const v=document.getElementById(f)?.value.trim(); const empty=!v; setErr(f,empty); if(empty) ok=false;
+    });
+    if(document.getElementById('email').value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value)){ setErr('email',true); ok=false; }
+    const fn=document.getElementById('fechaNac').value;
+    if(!fn){ setErr('fechaNac',true); ok=false; }
+    else{ const age=(new Date()-new Date(fn))/(365.25*24*3600*1000); if(age<18){ setErr('fechaNac',true); ok=false; } else clrErr('fechaNac'); }
+    ['sexo','nacionalidad'].forEach(f=>{ if(!document.getElementById(f).value){ setErr(f,true); ok=false; } else clrErr(f); });
+  }
+  if(step===1){
+    ['tipoId','numId'].forEach(f=>{ if(!document.getElementById(f).value.trim()){ setErr(f,true); ok=false; } else clrErr(f); });
+    const vig=document.getElementById('vigenciaId').value;
+    if(!vig||new Date(vig)<new Date()){ setErr('vigenciaId',true); ok=false; } else clrErr('vigenciaId');
+    const ff=document.getElementById('fileFront').files.length===0;
+    const fse=document.getElementById('fileSelfie').files.length===0;
+    document.getElementById('err-fileFront').classList.toggle('show',ff);
+    document.getElementById('err-fileSelfie').classList.toggle('show',fse);
+    if(ff||fse) ok=false;
+  }
+  if(step===2){
+    ['checkin','checkout','horaLlegada','motivoVisita'].forEach(f=>{ if(!document.getElementById(f).value){ setErr(f,true); ok=false; } else clrErr(f); });
+    const maxP = PROP ? PROP.maxPersons : 6;
+    if(counts.adultos+counts.menores>maxP){ alert(`La capacidad máxima de este departamento es ${maxP} personas.`); ok=false; }
+  }
+  if(step===3){
+    ['emergNombre','emergTel'].forEach(f=>{ if(!document.getElementById(f).value.trim()){ setErr(f,true); ok=false; } else clrErr(f); });
+    if(!document.getElementById('emergParentesco').value){ setErr('emergParentesco',true); ok=false; } else clrErr('emergParentesco');
+  }
+  if(step===4){
+    const req=['acuFumar','acuRuido','acuDanios','acuOcupantes','acuCancelacion','privacidad','veracidad'];
+    const all=req.every(id=>document.getElementById(id).checked);
+    document.getElementById('err-acuerdos').classList.toggle('show',!all);
+    if(!all) ok=false;
+    if(!document.getElementById('firma').value.trim()){ setErr('firma',true); ok=false; } else clrErr('firma');
+  }
+  return ok;
+}
+
+function submitForm(){
+  if(!validateStep(4)) return;
+  document.querySelectorAll('.card-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('cardFooter').style.display='none';
+  document.getElementById('successScreen').classList.add('show');
+  document.getElementById('progressFill').style.width='100%';
+  for(let i=0;i<totalSteps;i++){
+    const d=document.getElementById('dot'+i); d.className='dot-circle done'; d.innerHTML='✓';
+    document.getElementById('lbl'+i).className='dot-label done';
+  }
+  const prefix = PROP ? PROP.id.substring(0,3).toUpperCase() : 'MH';
+  document.getElementById('folioNum').textContent = `FOLIO: ${prefix}-2026-${String(Math.floor(Math.random()*9000)+1000)}`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══════════════════════════════
+   COUNTERS
+═══════════════════════════════ */
+function counter(field,delta){
+  const nv=Math.max(0,counts[field]+delta);
+  if(field==='adultos'&&nv<1) return;
+  const maxP=PROP?PROP.maxPersons:6;
+  const total=(field==='adultos'?nv:counts.adultos)+(field==='menores'?nv:counts.menores);
+  if(total>maxP){ alert(`Capacidad máxima: ${maxP} personas`); return; }
+  counts[field]=nv;
+  document.getElementById('val-'+field).textContent=nv;
+  document.getElementById(field).value=nv;
+  document.getElementById('val-total').textContent=counts.adultos+counts.menores;
+}
+
+/* ═══════════════════════════════
+   FILE UPLOAD
+═══════════════════════════════ */
+function handleFile(inputId,previewId,uploadId,nameId){
+  const file=document.getElementById(inputId).files[0]; if(!file) return;
+  document.getElementById(nameId).textContent=file.name;
+  document.getElementById(previewId).classList.add('show');
+  document.getElementById(uploadId).classList.add('has-file');
+  const e=document.getElementById('err-'+inputId); if(e) e.classList.remove('show');
+}
+function removeFile(inputId,previewId,uploadId){
+  document.getElementById(inputId).value='';
+  document.getElementById(previewId).classList.remove('show');
+  document.getElementById(uploadId).classList.remove('has-file');
+}
+
+/* ═══════════════════════════════
+   VEHICLE TOGGLE
+═══════════════════════════════ */
+function toggleVehiculo(show){ document.getElementById('vehiculoFields').style.display=show?'block':'none'; }
+
+/* ── Live clear errors ── */
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+  el.addEventListener('input',()=>{ if(el.value){ el.classList.remove('error'); const e=document.getElementById('err-'+el.id); if(e) e.classList.remove('show'); } });
+});
+
+updateProgress();
+</script>
+</body>
+</html>

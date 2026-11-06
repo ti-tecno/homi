@@ -1,0 +1,28 @@
+# Homi · archivos que NO se suben al servidor (public_html/homi/)
+
+# ── Configuración local (credenciales de tu máquina) ─────────────
+# config.php lo carga si existe; en el servidor nunca debe existir.
+api/config.local.php
+api/config.local.example.php
+
+# ── SQL: se ejecuta en phpMyAdmin, no se sube ───────────────────
+install.sql
+migrate_*.sql
+
+# ── Herramientas de desarrollo ──────────────────────────────────
+.taste-skill/
+.vscode/
+CLAUDE.md
+
+# ── Datos generados (fotos de INE en local y logs del servidor) ─
+uploads/
+error_log
+api/error_log
+
+# ── No va a git (aunque SÍ se sube al servidor) ─────────────────
+# Credenciales reales de producción (BD, JWT, AWS)
+api/config.php
+# Respaldos del sitio: incluyen copias de config.php y SQL
+*.zip
+# SQL con cambios de contraseña de admin
+fix_admin.sql
