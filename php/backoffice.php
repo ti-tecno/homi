@@ -67,6 +67,27 @@ nav{flex:1;padding:8px 12px;overflow-y:auto;}
 @media(min-width:768px){.content{padding:32px;}}
 .view{display:none;animation:fadeIn .2s ease;}.view.active{display:block;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* ── Impuestos ── */
+.tax-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.tax-tab{font-family:var(--font);font-size:14px;font-weight:500;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:background .15s,color .15s;}
+.tax-tab:hover{color:var(--ink);}.tax-tab.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.tax-pane{display:none;}.tax-pane.active{display:block;}
+.tax-note{font-size:13px;color:var(--muted);}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+tr.tax-total td{font-weight:600;background:var(--surface-2);border-bottom:none;}
+.tax-link{color:var(--accent);font-weight:500;text-decoration:none;}.tax-link:hover{text-decoration:underline;}
+.tax-group{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 4px;}.tax-group:first-child{margin-top:0;}
+.tax-line{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.tax-line.strong{font-weight:600;border-bottom:none;}
+.tax-amount{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px;font-weight:600;}
+.tax-line.strong .tax-amount{font-size:20px;color:var(--accent);}
+.tax-steps{margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.5;}.tax-steps li{margin-bottom:8px;}
+.tax-ok{color:var(--green);font-weight:600;}.tax-miss{color:var(--coral);font-weight:600;}
+.tax-nw{white-space:nowrap;}
+.tax-check{width:18px;height:18px;accent-color:var(--action);cursor:pointer;}
+.tax-concept{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tax-inline{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);}
+.tax-inline input[type=number]{width:72px;height:40px;border:1px solid rgba(31,43,77,.2);border-radius:var(--r-sm);padding:0 8px;font-family:var(--font);font-size:14px;}
 /* ── Métricas ── */
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px;}
 @media(min-width:640px){.stats-grid{grid-template-columns:repeat(4,1fr);gap:16px;}}
@@ -93,7 +114,53 @@ nav{flex:1;padding:8px 12px;overflow-y:auto;}
 .hbar-fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px;}
 .viz-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:var(--r-sm);white-space:nowrap;display:none;}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:20px;}
-.stat-card[data-list]{cursor:pointer;transition:border-color .15s;}.stat-card[data-list]:hover,.stat-card.selected{border-color:var(--accent);}
+.stat-card[data-goto]{cursor:pointer;transition:border-color .15s;}.stat-card[data-goto]:hover{border-color:var(--accent);}
+.stat-sub{font-size:13px;color:var(--muted);margin-top:2px;min-height:20px;}
+/* ── Dashboard ── */
+.dash-sec{margin-bottom:20px;scroll-margin-top:16px;}
+.dash-cols{display:grid;grid-template-columns:minmax(0,1fr);}
+.dash-col{padding:16px 20px;border-top:1px solid var(--line);min-width:0;}.dash-col:first-child{border-top:none;}
+@media(min-width:900px){.dash-cols{grid-template-columns:repeat(3,minmax(0,1fr));}.dash-col{border-top:none;border-left:1px solid var(--line);}.dash-col:first-child{border-left:none;}}
+.dash-col h4{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px;}
+.dash-item{display:flex;gap:8px 12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);}
+.dash-item:first-child{border-top:none;}
+.dash-item-main{min-width:0;flex:1 1 180px;}.dash-item-main .td-name{overflow-wrap:anywhere;}
+.dash-item-guest{font-size:14px;overflow-wrap:anywhere;}
+.dash-item-side{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.dash-none{font-size:14px;color:var(--muted);padding:8px 0;}
+.dash-pad{padding:8px 20px 12px;}
+.dash-pad .dash-none{padding:12px 0;}
+.dash-occ{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 32px;padding:16px 20px;}
+@media(min-width:900px){.dash-occ{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.dash-occ h4{font-size:14px;font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between;gap:12px;}
+.dash-occ h4 span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;}
+.dash-tl-head{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;padding:14px 20px 0;border-top:1px solid var(--line);font-size:14px;}
+.dash-legend{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto;}
+.dash-legend i{display:inline-block;width:14px;height:14px;}.dash-legend i + i{margin-left:10px;}
+.dash-tl{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 20px 16px;}
+.dash-tl-in{min-width:620px;}
+.dash-tl-row{display:grid;grid-template-columns:120px repeat(28,minmax(0,1fr));gap:2px;align-items:center;margin-bottom:4px;}
+.dash-tl-name{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;position:sticky;left:0;background:var(--surface);z-index:1;align-self:stretch;display:flex;align-items:center;}
+.dash-tl-name span{overflow:hidden;text-overflow:ellipsis;}
+.dash-tl-day{font-size:11px;line-height:1.25;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums;border-radius:4px;padding:2px 0;}
+.dash-tl-day.we{color:var(--ink);font-weight:600;}
+.dash-tl-day.today{background:var(--ink);color:#fff;font-weight:600;}
+.dash-tl-cell{height:22px;background:var(--surface-2);border:1px solid var(--line);border-radius:3px;}
+.dash-tl-cell.on{background:var(--accent);border-color:var(--accent);}
+.dash-tl-cell.on.first{border-top-left-radius:11px;border-bottom-left-radius:11px;margin-left:3px;}
+/* En móvil cada reservación del dashboard es un bloque, no un renglón de tabla */
+@media(max-width:639px){
+  .dash-tbl{min-width:0;}.dash-tbl thead{display:none;}
+  .dash-tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border-bottom:1px solid var(--line);}
+  .dash-tbl tr:last-child{border-bottom:none;}
+  .dash-tbl td{padding:0;border:none;min-width:0;}
+  .dash-tbl td:nth-child(1){grid-area:1/1;}.dash-tbl td:nth-child(6){grid-area:1/2;justify-self:end;}
+  .dash-tbl td:nth-child(4){grid-area:2/1/3/3;font-weight:500;margin-top:4px;}.dash-tbl td:nth-child(5){grid-area:3/1/4/3;}
+  .dash-tbl td:nth-child(2){grid-area:4/1;}.dash-tbl td:nth-child(3){grid-area:4/2;}
+  .dash-tbl td[data-l]{font-size:13px;color:var(--muted);}.dash-tbl td[data-l]::before{content:attr(data-l) ' ';}
+  .dash-tbl td[colspan]{grid-column:1/-1;}
+}
+.dash-more{padding:10px 20px;border-top:1px solid var(--line);text-align:center;}.dash-more:empty{display:none;}
 .stat-icon{font-size:20px;margin-bottom:12px;display:block;}
 .stat-val{font-family:var(--font);font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1;margin-bottom:6px;display:block;color:var(--ink);font-variant-numeric:tabular-nums;}
 .stat-val.blue{color:var(--ink);}.stat-val.coral{color:var(--coral);}.stat-val.gold{color:var(--gold);}.stat-val.green{color:var(--green);}
@@ -250,6 +317,7 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
     <div class="nav-section">Reportes</div>
     <div class="nav-item" onclick="showView('reports')" id="nav-reports"><span class="nav-icon">📄</span>Exportar datos</div>
     <div class="nav-item" onclick="showView('visits')" id="nav-visits"><span class="nav-icon">📈</span>Visitas de guías</div>
+    <div class="nav-item" onclick="showView('taxes')" id="nav-taxes"><span class="nav-icon">🧾</span>Impuestos</div>
     <div class="nav-section">Cuenta</div>
     <div class="nav-item" onclick="showView('users')" id="nav-users"><span class="nav-icon">🔐</span>Usuarios</div>
     <div class="nav-section" id="adminSection" style="display:none">SaaS Admin</div>
@@ -277,23 +345,50 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
     <!-- DASHBOARD -->
     <div class="view active" id="view-dashboard">
       <div class="stats-grid">
-        <div class="stat-card blue" data-list="props" role="button" tabindex="0"><span class="stat-icon">🏠</span><span class="stat-val blue" id="stat-props">—</span><div class="stat-label">Propiedades</div></div>
-        <div class="stat-card coral" data-list="guests" role="button" tabindex="0"><span class="stat-icon">👥</span><span class="stat-val coral" id="stat-guests">—</span><div class="stat-label">Huéspedes</div></div>
-        <div class="stat-card green" data-list="verified" role="button" tabindex="0"><span class="stat-icon">✅</span><span class="stat-val green" id="stat-verified">—</span><div class="stat-label">Verificados</div></div>
-        <div class="stat-card gold" data-list="bookings" role="button" tabindex="0"><span class="stat-icon">📅</span><span class="stat-val gold" id="stat-bookings">—</span><div class="stat-label">Reservaciones</div></div>
+        <div class="stat-card" data-goto="dashToday" role="button" tabindex="0"><span class="stat-icon">🏡</span><span class="stat-val" id="stat-now">—</span><div class="stat-label">Propiedades ocupadas hoy</div><div class="stat-sub" id="stat-now-sub"></div></div>
+        <div class="stat-card" data-goto="dashUpcoming" role="button" tabindex="0"><span class="stat-icon">🧳</span><span class="stat-val" id="stat-arrivals">—</span><div class="stat-label">Llegadas en 7 días</div><div class="stat-sub" id="stat-arrivals-sub"></div></div>
+        <div class="stat-card" data-goto="dashOccupancy" role="button" tabindex="0"><span class="stat-icon">📊</span><span class="stat-val" id="stat-occ">—</span><div class="stat-label" id="stat-occ-label">Ocupación del mes</div><div class="stat-sub" id="stat-occ-sub"></div></div>
+        <div class="stat-card" data-goto="dashPending" role="button" tabindex="0"><span class="stat-icon">📌</span><span class="stat-val" id="stat-pending">—</span><div class="stat-label">Pendientes</div><div class="stat-sub" id="stat-pending-sub"></div></div>
       </div>
-      <div class="card" style="margin-bottom:1.2rem">
-        <div class="card-header"><h3 id="dashListTitle">Reservaciones</h3><button class="btn btn-secondary btn-sm" id="dashListMore">Ver todos →</button></div>
-        <div class="tbl-wrap"><table><thead id="dashListHead"></thead><tbody id="dashListBody"><tr class="loading-row"><td><span class="spinner"></span></td></tr></tbody></table></div>
+      <!-- Cuenta sin propiedades ni reservaciones -->
+      <div class="card dash-sec" id="dashEmpty" style="display:none">
+        <div class="empty-state"><span class="empty-icon">🏠</span><p>Aún no tienes propiedades. Agrega la primera para ver aquí tus llegadas, salidas y ocupación.</p><button class="btn btn-primary" onclick="showView('properties')">Agregar propiedad</button></div>
       </div>
-      <div class="card" style="margin-bottom:1.2rem">
-        <div class="card-header"><h3>Huéspedes recientes</h3><button class="btn btn-secondary btn-sm" onclick="showView('guests')">Ver todos →</button></div>
-        <div class="tbl-wrap"><table><thead><tr><th>Folio</th><th>Huésped</th><th>Propiedad</th><th>Check-in</th><th>Estado</th></tr></thead><tbody id="recentGuestsBody"><tr class="loading-row"><td colspan="5"><span class="spinner"></span></td></tr></tbody></table></div>
+      <div id="dashMain">
+        <div class="card dash-sec" id="dashToday">
+          <div class="card-header"><h3 id="dashTodayTitle">Hoy</h3></div>
+          <div class="dash-cols">
+            <div class="dash-col"><h4>Llegadas de hoy y mañana</h4><div id="dashArrivals"><div class="dash-none"><span class="spinner"></span></div></div></div>
+            <div class="dash-col"><h4>Hospedados ahora</h4><div id="dashStaying"></div></div>
+            <div class="dash-col"><h4>Salidas de hoy y mañana</h4><div id="dashDepartures"></div></div>
+          </div>
+        </div>
+        <div class="card dash-sec" id="dashPending">
+          <div class="card-header"><h3>Pendientes por atender</h3><span class="tax-note">Reservaciones en curso o que llegan en los próximos 14 días</span></div>
+          <div id="dashPendingBody"></div>
+        </div>
+        <div class="card dash-sec" id="dashOccupancy">
+          <div class="card-header"><h3>Ocupación</h3><span class="tax-note">Noches reservadas de cada propiedad</span></div>
+          <div class="dash-occ" id="dashOccBody"></div>
+          <div class="dash-tl-head"><b>Próximas 4 semanas</b><span class="tax-note" id="dashTlRange"></span><span class="dash-legend"><i class="dash-tl-cell on"></i>Noche reservada<i class="dash-tl-cell"></i>Libre</span></div>
+          <div class="dash-tl" id="dashTimeline"></div>
+        </div>
+        <div class="card dash-sec" id="dashTaxes" style="display:none">
+          <div class="card-header"><h3>Impuestos</h3><button class="btn btn-secondary btn-sm" onclick="showView('taxes')">Ver impuestos →</button></div>
+          <div class="dash-pad" id="dashTaxesBody"></div>
+        </div>
+        <div class="card dash-sec" id="dashUpcoming">
+          <div class="card-header"><h3>Reservaciones próximas</h3><button class="btn btn-secondary btn-sm" onclick="showView('bookings')">Administrar reservaciones →</button></div>
+          <div class="tbl-wrap"><table class="dash-tbl"><thead><tr><th>Llegada</th><th>Salida</th><th>Noches</th><th>Propiedad</th><th>Huésped</th><th>Registro del huésped</th></tr></thead><tbody id="dashUpBody"><tr class="loading-row"><td colspan="6"><span class="spinner"></span></td></tr></tbody></table></div>
+          <div class="dash-more" id="dashUpMore"></div>
+        </div>
+        <div class="card dash-sec" id="dashPast">
+          <div class="card-header"><h3>Reservaciones pasadas</h3></div>
+          <div class="tbl-wrap"><table class="dash-tbl"><thead><tr><th>Llegada</th><th>Salida</th><th>Noches</th><th>Propiedad</th><th>Huésped</th><th>Registro del huésped</th></tr></thead><tbody id="dashPastBody"></tbody></table></div>
+          <div class="dash-more" id="dashPastMore"></div>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-header"><h3>Ocupación por propiedad</h3></div>
-        <div class="tbl-wrap"><table><thead><tr><th>Propiedad</th><th>Ciudad</th><th>Huéspedes</th><th>Reservaciones</th><th></th></tr></thead><tbody id="propStatsBody"><tr class="loading-row"><td colspan="5"><span class="spinner"></span></td></tr></tbody></table></div>
-      </div>
+    </div>
     </div>
 
     <!-- PROPERTIES -->
@@ -386,6 +481,108 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
       <div class="viz-tip" id="vizTip"></div>
     </div>
 
+    <!-- IMPUESTOS: lo cobrado en plataformas, facturas de gastos y declaraciones del SAT (api/taxes.php) -->
+    <div class="view" id="view-taxes">
+      <div class="sec-header">
+        <div class="sec-title">Impuestos <em>de plataformas</em></div>
+        <select class="search-select" id="taxYear" onchange="loadTaxes()" aria-label="Año"></select>
+      </div>
+      <div class="tax-tabs" id="taxTabs" role="tablist">
+        <button class="tax-tab active" data-tab="summary" onclick="taxTab('summary')">Resumen del año</button>
+        <button class="tax-tab" data-tab="month" onclick="taxTab('month')">Declarar un mes</button>
+        <button class="tax-tab" data-tab="invoices" onclick="taxTab('invoices')">Facturas de gastos</button>
+        <button class="tax-tab" data-tab="returns" onclick="taxTab('returns')">Declaraciones y pagos</button>
+        <button class="tax-tab" data-tab="split" onclick="taxTab('split')">Reparto por propiedad</button>
+        <button class="tax-tab" data-tab="load" onclick="taxTab('load')">Cargar datos</button>
+      </div>
+
+      <div class="tax-pane active" id="tax-summary">
+        <div class="stats-grid" style="margin-bottom:16px">
+          <div class="stat-card"><span class="stat-val sm" id="tx-income">—</span><div class="stat-label">Hospedaje cobrado en el año (sin IVA)</div></div>
+          <div class="stat-card"><span class="stat-val sm" id="tx-withheld">—</span><div class="stat-label">Impuestos que ya retuvo la plataforma</div></div>
+          <div class="stat-card"><span class="stat-val sm coral" id="tx-due">—</span><div class="stat-label" id="tx-due-label">Por pagar al SAT</div></div>
+          <div class="stat-card"><span class="stat-val sm" id="tx-next">—</span><div class="stat-label" id="tx-next-label">Siguiente declaración</div></div>
+        </div>
+        <div class="card"><div class="card-header"><h3>Mes por mes</h3><span class="tax-note" id="tx-coverage"></span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Mes</th><th class="num">Hospedaje sin IVA</th><th class="num">IVA retenido</th><th class="num">IVA de gastos</th><th class="num">IVA a pagar</th><th class="num">ISR retenido</th><th class="num">Depósito de Airbnb</th><th>Declaración</th></tr></thead><tbody id="taxMonthsBody"></tbody></table></div>
+        </div>
+        <p class="tax-note" style="margin-top:12px">El IVA a pagar es el estimado antes de recargos: 16% del hospedaje, menos lo retenido por la plataforma y menos el IVA de los gastos marcados como acreditables. No sustituye la asesoría de tu contador.</p>
+      </div>
+
+      <div class="tax-pane" id="tax-month">
+        <div class="search-bar"><select class="search-select" id="taxMonthSel" onchange="renderTaxMonth()" aria-label="Mes"></select><span class="tax-note" id="taxMonthStatus" style="align-self:center"></span></div>
+        <div class="viz-grid" style="margin-top:0">
+          <div class="card"><div class="card-header"><h3>Lo que se captura en el SAT</h3><button class="btn btn-secondary btn-sm" onclick="openReturnModal(null,true)">Registrar declaración presentada</button></div>
+            <div class="viz-body"><p class="viz-note">Declaración de pago de plataformas tecnológicas. Cantidades en pesos sin centavos, en el orden del formulario.</p><div id="taxSheet"></div></div>
+          </div>
+          <div class="card"><div class="card-header"><h3>Antes de enviar</h3></div>
+            <div class="viz-body"><ol class="tax-steps" id="taxChecklist"></ol></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px"><div class="card-header"><h3>Facturas de gastos del mes</h3><span class="tax-note" id="taxMonthInvTotal"></span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Acreditar</th><th>Fecha</th><th>Emisor</th><th>Concepto</th><th class="num">IVA</th><th class="num">Total</th><th>Propiedad</th></tr></thead><tbody id="taxMonthInvBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tax-pane" id="tax-invoices">
+        <div class="card"><div class="card-header"><h3>Facturas de gastos del año</h3><span class="tax-note" id="taxInvTotal"></span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Acreditar</th><th>Mes</th><th>Fecha</th><th>Emisor</th><th>Concepto</th><th class="num">Subtotal</th><th class="num">IVA</th><th>Pago</th><th>Propiedad</th></tr></thead><tbody id="taxInvBody"></tbody></table></div>
+        </div>
+        <p class="tax-note" style="margin-top:12px">Marca “Acreditar” solo en gastos de los departamentos, facturados a tu RFC en el régimen de plataformas (625) y pagados con medio electrónico. El mes se puede cambiar si la factura se acredita en otro periodo.</p>
+      </div>
+
+      <div class="tax-pane" id="tax-returns">
+        <div class="card"><div class="card-header"><h3>Declaraciones presentadas</h3><button class="btn btn-primary btn-sm" onclick="openReturnModal()">＋ Registrar declaración</button></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Mes</th><th>Régimen</th><th>Tipo</th><th>Presentada</th><th>Operación</th><th class="num">Ingresos</th><th class="num">IVA</th><th class="num">Recargos</th><th class="num">Total</th><th>Pago</th><th></th></tr></thead><tbody id="taxReturnsBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tax-pane" id="tax-split">
+        <div class="search-bar">
+          <select class="search-select" id="taxSplitListing" onchange="renderTaxSplit()" aria-label="Anuncio"></select>
+          <label class="tax-inline">Tasa de ISR anual estimada <input type="number" id="taxIsrRate" min="0" max="35" step="0.5" onchange="saveTaxRate()" /> %</label>
+          <button class="btn btn-secondary btn-sm" style="align-self:center" onclick="exportTaxSplit()">⬇ CSV</button>
+        </div>
+        <div class="card"><div class="card-header"><h3 id="taxSplitTitle">Reparto</h3></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Mes</th><th class="num">Hospedaje sin IVA</th><th class="num">Depósito de Airbnb</th><th class="num">IVA que se paga al SAT</th><th class="num">Para entregar</th><th class="num">ISR anual a apartar</th><th class="num">Para entregar ya sin ISR</th></tr></thead><tbody id="taxSplitBody"></tbody></table></div>
+        </div>
+        <p class="tax-note" style="margin-top:12px">El depósito es lo que Airbnb transfiere por este anuncio. De ahí sale el IVA que tú pagas al SAT (la otra mitad ya la retuvo Airbnb), menos el IVA de los gastos asignados a esta propiedad. El ISR anual es una estimación: tu tasa marginal menos el 4% ya retenido, sin deducciones.</p>
+      </div>
+
+      <div class="tax-pane" id="tax-load">
+        <div class="viz-grid" style="margin-top:0">
+          <div class="card"><div class="card-header"><h3>1 · Reporte de Airbnb</h3></div>
+            <div class="viz-body">
+              <ol class="tax-steps">
+                <li>En Airbnb abre <b>Ingresos</b> → <b>Historial de transacciones</b> (pestaña “Pagados”).</li>
+                <li>Elige las fechas: del día 1 del mes que vas a declarar a hoy. Si el rango incluye meses ya cargados no pasa nada.</li>
+                <li>Pulsa <b>Descargar CSV</b> y súbelo aquí.</li>
+              </ol>
+              <input type="file" id="taxAirbnbFile" accept=".csv,text/csv" hidden onchange="uploadTaxAirbnb(this)" />
+              <button class="btn btn-primary" onclick="document.getElementById('taxAirbnbFile').click()">Subir CSV de Airbnb</button>
+              <p class="tax-note" id="taxAirbnbResult" style="margin:12px 0 0"></p>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><h3>2 · Facturas de gastos</h3></div>
+            <div class="viz-body">
+              <ol class="tax-steps">
+                <li>En el portal del SAT abre <b>Factura electrónica</b> → <b>Consultar facturas recibidas</b> y busca el mes.</li>
+                <li>Descarga el <b>XML</b> de cada factura de gastos de los departamentos (o el archivo que exporta el sistema de descarga masiva).</li>
+                <li>Selecciona todos los XML juntos y súbelos aquí. Los repetidos se omiten.</li>
+              </ol>
+              <input type="file" id="taxCfdiFile" accept=".xml,.json,text/xml,application/json" multiple hidden onchange="uploadTaxCfdi(this)" />
+              <button class="btn btn-primary" onclick="document.getElementById('taxCfdiFile').click()">Subir XML de facturas</button>
+              <p class="tax-note" id="taxCfdiResult" style="margin:12px 0 0"></p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px"><div class="card-header"><h3>3 · Anuncios y propiedades</h3></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Anuncio en Airbnb</th><th>Propiedad en Homi</th><th>Se le entrega a</th></tr></thead><tbody id="taxListingsBody"></tbody></table></div>
+        </div>
+        <p class="tax-note" style="margin-top:12px">Con el anuncio ligado a su propiedad se calcula el reparto y se asignan los gastos. Después de cargar, revisa “Declarar un mes”.</p>
+      </div>
+    </div>
+
     <!-- ADMIN SaaS -->
     <!-- USUARIOS: varias personas entran a la misma cuenta (api/users.php) -->
     <div class="view" id="view-users">
@@ -398,6 +595,40 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
       <div class="sec-header"><div class="sec-title">Clientes <em>SaaS</em></div><span id="totalTenantsCount" style="font-size:14px;color:var(--muted)"></span></div>
       <div class="card"><div class="tbl-wrap"><table><thead><tr><th>Nombre</th><th>Email</th><th>Plan</th><th>Estado</th><th>Registro</th><th></th></tr></thead><tbody id="adminTenantsBody"><tr class="loading-row"><td colspan="6"><span class="spinner"></span></td></tr></tbody></table></div></div>
     </div>
+  </div>
+</div>
+
+<!-- MODAL DECLARACIÓN PRESENTADA -->
+<div class="modal-overlay" id="returnModal">
+  <div class="modal">
+    <div class="modal-header"><h2 id="returnModalTitle">Registrar declaración</h2><button class="modal-close" onclick="closeReturnModal()" aria-label="Cerrar">✕</button></div>
+    <form class="modal-body" id="returnForm" onsubmit="event.preventDefault();saveReturn()" novalidate>
+      <p class="viz-note">Copia los datos del acuse que entrega el SAT.</p>
+      <div class="field-row">
+        <div class="field"><label for="rtPeriod">Mes declarado</label><input type="month" id="rtPeriod" /></div>
+        <div class="field"><label for="rtFiled">Fecha de presentación</label><input type="date" id="rtFiled" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="rtRegime">Régimen</label><select id="rtRegime"><option>Plataformas</option><option>Actividad empresarial</option></select></div>
+        <div class="field"><label for="rtKind">Tipo</label><select id="rtKind"><option>Normal</option><option>Complementaria</option></select></div>
+      </div>
+      <div class="field"><label for="rtOp">Número de operación</label><input type="text" id="rtOp" inputmode="numeric" autocomplete="off" /></div>
+      <div class="field-row">
+        <div class="field"><label for="rtIncome">Ingresos declarados</label><input type="number" id="rtIncome" step="1" min="0" /></div>
+        <div class="field"><label for="rtIva">IVA a cargo</label><input type="number" id="rtIva" step="1" min="0" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="rtSur">Recargos y actualización</label><input type="number" id="rtSur" step="1" min="0" /></div>
+        <div class="field"><label for="rtTotal">Total a pagar</label><input type="number" id="rtTotal" step="1" min="0" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="rtValid">Línea de captura vigente hasta</label><input type="date" id="rtValid" /></div>
+        <div class="field"><label for="rtPaidOn">Fecha de pago <span style="color:var(--muted);font-weight:400">(si ya se pagó)</span></label><input type="date" id="rtPaidOn" /></div>
+      </div>
+      <label class="tax-inline" style="margin-bottom:16px"><input type="checkbox" class="tax-check" id="rtPaid" /> Ya está pagada</label>
+      <div class="field"><label for="rtNotes">Notas</label><textarea id="rtNotes" rows="2"></textarea></div>
+    </form>
+    <div class="modal-footer"><button class="btn btn-danger" id="btnDeleteReturn" onclick="deleteReturn()" style="margin-right:auto">Quitar</button><button class="btn btn-ghost" onclick="closeReturnModal()">Cancelar</button><button class="btn btn-primary" id="btnSaveReturn" onclick="saveReturn()">Guardar</button></div>
   </div>
 </div>
 
@@ -557,6 +788,7 @@ function phpUrl(method, path) {
   if (path === '/admin/tenants')       return base + '/api/admin.php';
   if (path === '/users')               return base + '/api/users.php';
   if (path === '/ical')                return base + '/api/ical.php';
+  if (path.startsWith('/taxes'))       return base + '/api/taxes.php' + (path.includes('?') ? path.substring(path.indexOf('?')) : '');
   if (path.startsWith('/analytics'))   return base + '/api/analytics.php' + (path.includes('?') ? path.substring(path.indexOf('?')) : '');
   if (path.startsWith('/ical/'))       return base + '/api/ical.php?propertyId=' + encodeURIComponent(path.split('/')[2]);
   if (path.startsWith('/users/'))      return base + '/api/users.php?id=' + encodeURIComponent(path.split('/')[2]);
@@ -720,16 +952,18 @@ function initApp() {
   document.getElementById('tenantAvatar').textContent=(ME.name||'?')[0].toUpperCase();
   document.getElementById('planBadge').textContent='Plan '+(ME.plan||'Basic');
   if(ME.role==='superadmin'){document.getElementById('adminSection').style.display='';document.getElementById('nav-admin').style.display='';}
+  // Impuestos: solo dueños de la cuenta (api/taxes.php lo valida)
+  document.getElementById('nav-taxes').style.display=ME.userRole==='member'?'none':'';
   // index.php lee esta cookie para saber si hay sesión (el token vive en localStorage)
   document.cookie='mh_token='+TOKEN+';path=/;SameSite=Lax';
-  loadDashboard(); loadProperties(); showDashList('bookings');
+  loadDashboard(); loadProperties();
   // Al recargar se vuelve a la sección que estaba abierta (showView la deja en el #hash)
   const v=location.hash.slice(1);
-  if(v&&v!=='dashboard'&&VIEW_TITLES[v]&&(v!=='admin'||ME.role==='superadmin')) showView(v);
+  if(v&&v!=='dashboard'&&VIEW_TITLES[v]&&(v!=='admin'||ME.role==='superadmin')&&(v!=='taxes'||ME.userRole!=='member')) showView(v);
 }
 window.addEventListener('load',()=>{if(TOKEN&&ME){document.getElementById('loginScreen').style.display='none';initApp();}});
 
-const VIEW_TITLES={dashboard:'Dashboard',properties:'Propiedades',guests:'Huéspedes',bookings:'Reservaciones',reports:'Reportes',users:'Usuarios',visits:'Visitas de guías',admin:'Clientes SaaS'};
+const VIEW_TITLES={dashboard:'Dashboard',properties:'Propiedades',guests:'Huéspedes',bookings:'Reservaciones',reports:'Reportes',users:'Usuarios',visits:'Visitas de guías',taxes:'Impuestos',admin:'Clientes SaaS'};
 function showView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name)?.classList.add('active');
@@ -744,6 +978,7 @@ function showView(name){
   if(name==='admin')    loadAdminTenants();
   if(name==='users')    loadUsers();
   if(name==='visits')   loadVisits();
+  if(name==='taxes')    loadTaxes();
 }
 function refreshCurrentView(){const a=document.querySelector('.nav-item.active');if(!a)return;const id=a.id.replace('nav-','');if(id==='dashboard')loadDashboard();else showView(id);}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('show');}
@@ -795,46 +1030,229 @@ async function loadVisits(){
   }catch(e){toast(e.message,'error');}
 }
 
+// ── Dashboard: qué pasa hoy, pendientes, ocupación, impuestos y reservaciones ──
+// Todo se calcula aquí con lo que ya devuelven /bookings, /guests y /properties (y /taxes para dueños).
+// Las fechas son 'YYYY-MM-DD' y se comparan como texto; una noche es la fecha en que se duerme.
+let DASH=null;
+const DASH_OPEN={up:false,past:false};
+const DASH_DAYS=28,DASH_SOON=14,DASH_UP_ROWS=12,DASH_PAST_ROWS=5;
+function dashIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dashDate(iso){return new Date(iso+'T12:00:00');}
+function dashAdd(iso,n){const d=dashDate(iso);d.setDate(d.getDate()+n);return dashIso(d);}
+function dashDiff(a,b){return Math.round((dashDate(b)-dashDate(a))/864e5);}
+// "vie 4 dic" (con año solo si no es el actual)
+function dashDay(iso){
+  if(!iso)return '—';
+  const d=dashDate(iso),o={weekday:'short',day:'numeric',month:'short'};
+  if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';
+  return d.toLocaleDateString('es-MX',o).replace(/[.,]/g,'').replace(/ de /g,' ');
+}
+function dashMonthName(y,m){return new Date(y,m,15,12).toLocaleDateString('es-MX',{month:'long'});}
+function dashCount(n,one,many){return n+' '+(n===1?one:many);}
+function dashNightsTxt(n){return dashCount(n,'noche','noches');}
+function dashIn(iso){const n=dashDiff(DASH.today,iso);return n===0?'Hoy':n===1?'Mañana':'En '+n+' días';}
+// El huésped registrado de una reservación: mismo número de reservación o, si no, misma propiedad y misma llegada
+function dashGuestFor(b,guests){
+  const code=(b.reservationCode||'').trim().toUpperCase();
+  if(code){const g=guests.find(x=>(x.reservationCode||'').trim().toUpperCase()===code);if(g)return g;}
+  return guests.find(x=>x.propertyId===b.propertyId&&String(x.checkin||'').slice(0,10)===b.checkin&&!(code&&(x.reservationCode||'').trim()))||null;
+}
+function dashPropName(b){const p=DASH.props.find(x=>x.propertyId===b.propertyId);return (p&&p.name)||b.propertyName||'—';}
+function dashGuestName(b){
+  const g=b.guest;
+  return b.guestName||(g?((g.nombre||'')+' '+(g.apellidoP||'')).trim():'')||(b.fromCalendar?'Huésped de '+(b.platform||'Airbnb'):'Sin nombre');
+}
+function dashPeople(b){
+  const g=b.guest,n=g?(g.adultos||0)+(g.menores||0):(b.fromCalendar?0:(b.adults||0)+(b.minors||0));
+  return n?dashCount(n,'persona','personas'):'';
+}
+function dashRegBadge(b){
+  if(!b.guest)return '<span class="badge badge-coral">Sin registro</span>';
+  return b.guest.verified?'<span class="badge badge-green">Verificado</span>':'<span class="badge badge-gold">Sin verificar</span>';
+}
+function dashHour(t){return t?String(t).slice(0,5):'';}
+
 async function loadDashboard(){
   try{
-    const d=await api('GET','/dashboard');
-    document.getElementById('stat-props').textContent=d.totalProperties;
-    document.getElementById('stat-guests').textContent=d.totalGuests;
-    document.getElementById('stat-verified').textContent=d.verifiedGuests;
-    document.getElementById('stat-bookings').textContent=d.activeBookings;
-    const tbody=document.getElementById('recentGuestsBody');
-    if(!d.recentGuests?.length){tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:2rem">Sin huéspedes aún</td></tr>';}
-    else{tbody.innerHTML=d.recentGuests.map(g=>`<tr><td><span class="td-mono">${g.folio||'—'}</span></td><td><div class="td-name">${g.nombre||'—'}</div><div class="td-sub">${g.email||''}</div></td><td>${g.property||'—'}</td><td><span class="td-mono">${g.checkin||'—'}</span></td><td>${g.verified?'<span class="badge badge-green">✓ Verificado</span>':'<span class="badge badge-gold">Pendiente</span>'}</td></tr>`).join('');}
-    const ptbody=document.getElementById('propStatsBody');
-    if(!d.byProperty?.length){ptbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:2rem">Sin propiedades</td></tr>';}
-    else{ptbody.innerHTML=d.byProperty.map(p=>`<tr><td class="td-name">${p.name}</td><td>${p.city}</td><td><span class="td-mono" style="color:var(--accent)">${p.guestCount}</span></td><td><span class="td-mono" style="color:var(--gold)">${p.bookingCount}</span></td><td><button class="btn btn-secondary btn-sm" onclick="showView('guests')">Ver →</button></td></tr>`).join('');}
+    const [bookings,guests,props]=await Promise.all([api('GET','/bookings'),api('GET','/guests?limit=200'),api('GET','/properties')]);
+    BOOKINGS=bookings;
+    if(!ALL_GUESTS.length)ALL_GUESTS=guests;
+    const live=bookings.filter(b=>b.checkin&&b.checkout&&b.status!=='cancelled').map(b=>({...b,checkin:String(b.checkin).slice(0,10),checkout:String(b.checkout).slice(0,10)}));
+    live.forEach(b=>{b.guest=dashGuestFor(b,guests);b.nights=Math.max(0,dashDiff(b.checkin,b.checkout));});
+    live.sort((a,b)=>a.checkin<b.checkin?-1:a.checkin>b.checkin?1:0);
+    DASH={today:dashIso(new Date()),props,live};
+    renderDashboard();
   }catch(e){toast('Error dashboard: '+e.message,'error');}
+  loadDashTaxes();
 }
 
-// Tarjetas del dashboard: al dar clic muestran su listado en la tabla de abajo
-const DASH_LISTS={
-  props:{title:'Propiedades',view:'properties',cols:['<th>Propiedad</th>','<th>Ciudad</th>','<th>Máx pers.</th>','<th>Estado</th>'],load:async()=>(await api('GET','/properties')).map(p=>[`<span class="td-name">${escapeHtml(p.name||'—')}</span>`,escapeHtml(p.city||'—'),p.maxPersons||'—',p.active?'<span class="badge badge-green">Activa</span>':'<span class="badge badge-coral">Inactiva</span>'])},
-  guests:{title:'Huéspedes',view:'guests',cols:['<th>Folio</th>','<th>Huésped</th>','<th>Propiedad</th>','<th>Check-in</th>','<th>Estado</th>'],load:()=>dashGuests(false)},
-  verified:{title:'Verificados',view:'guests',cols:['<th>Folio</th>','<th>Huésped</th>','<th>Propiedad</th>','<th>Check-in</th>','<th>Estado</th>'],load:()=>dashGuests(true)},
-  bookings:{title:'Reservaciones',view:'bookings',cols:['<th>Nº Reservación</th>','<th>Propiedad</th>','<th>Huésped</th>','<th>Check-in</th>','<th>Check-out</th>'],load:async()=>(await api('GET','/bookings')).filter(b=>b.status==='confirmed').map(b=>[`<span class="badge badge-blue">${escapeHtml(b.reservationCode||'—')}</span>`,escapeHtml(b.propertyName||'—'),escapeHtml(b.guestName||(b.fromCalendar?'Huésped de '+(b.platform||'Airbnb'):'—')),`<span class="td-mono">${escapeHtml(b.checkin||'—')}</span>`,`<span class="td-mono">${escapeHtml(b.checkout||'—')}</span>`])}
-};
-async function dashGuests(onlyVerified){
-  return (await api('GET','/guests?limit=200')).filter(g=>!onlyVerified||g.verified).map(g=>[`<span class="td-mono">${escapeHtml(g.folio||'—')}</span>`,`<div class="td-name">${escapeHtml((g.nombre||'')+' '+(g.apellidoP||''))}</div><div class="td-sub">${escapeHtml(g.email||'')}</div>`,escapeHtml(g.propertyName||'—'),`<span class="td-mono">${escapeHtml(g.checkin||'—')}</span>`,g.verified?'<span class="badge badge-green">Verificado</span>':'<span class="badge badge-gold">Pendiente</span>']);
+// Noches reservadas por propiedad dentro de una ventana: { propertyId: Map(noche → reservación) }
+function dashNightMap(from,to){
+  const map={};
+  DASH.live.forEach(b=>{
+    const m=map[b.propertyId]||(map[b.propertyId]=new Map());
+    const end=b.checkout<to?b.checkout:to;
+    for(let d=b.checkin>from?b.checkin:from;d<end;d=dashAdd(d,1))if(!m.has(d))m.set(d,b);
+  });
+  return map;
 }
-async function showDashList(kind){
-  const l=DASH_LISTS[kind], body=document.getElementById('dashListBody'), n=l.cols.length;
-  document.querySelectorAll('.stat-card[data-list]').forEach(c=>c.classList.toggle('selected',c.dataset.list===kind));
-  document.getElementById('dashListTitle').textContent=l.title;
-  document.getElementById('dashListMore').onclick=()=>showView(l.view);
-  document.getElementById('dashListHead').innerHTML='<tr>'+l.cols.join('')+'</tr>';
-  body.innerHTML=`<tr class="loading-row"><td colspan="${n}"><span class="spinner"></span></td></tr>`;
+// Reservaciones en curso o por llegar a las que les falta algo
+function dashPendingList(){
+  const {today,live}=DASH,limit=dashAdd(today,DASH_SOON);
+  // Solo se piden códigos en las propiedades donde ya se han usado
+  const usesCodes=new Set(BOOKINGS.filter(b=>b.buildingAccessCode||b.apartmentAccessCode).map(b=>b.propertyId));
+  return live.filter(b=>b.checkout>=today&&b.checkin<=limit).map(b=>{
+    const g=b.guest,todo=[];
+    if(!g)todo.push('reg');
+    else{
+      if(!(g.documents&&Object.keys(g.documents).length))todo.push('docs');
+      if(!g.verified)todo.push('verify');
+    }
+    if(b.checkout>today&&usesCodes.has(b.propertyId)&&!b.buildingAccessCode&&!b.apartmentAccessCode)todo.push('codes');
+    return {b,todo};
+  }).filter(x=>x.todo.length);
+}
+function dashCopyLink(bookingId){
+  const b=BOOKINGS.find(x=>x.bookingId===bookingId);
+  if(b)getOrCreateLink(b.bookingId,b.propertyId,b.reservationCode||'',b.guestName||'',b.guestEmail||'',b.checkin||'',b.checkout||'',b.adults||1,b.minors||0);
+}
+function dashItem(b,tag,detail){
+  const people=dashPeople(b);
+  return `<div class="dash-item"><div class="dash-item-main"><div class="td-name">${escapeHtml(dashPropName(b))}</div><div class="dash-item-guest">${escapeHtml(dashGuestName(b))}${people?' · '+people:''}</div><div class="td-sub">${detail}</div></div><div class="dash-item-side">${tag?`<span class="badge badge-blue">${tag}</span>`:''}${dashRegBadge(b)}</div></div>`;
+}
+function dashBookingRow(b){
+  const {today}=DASH,staying=b.checkin<today&&b.checkout>today;
+  const when=b.checkout<=today?'':staying?'Hospedado ahora':dashIn(b.checkin);
+  const ref=[b.reservationCode,b.platform].filter(Boolean).map(escapeHtml).join(' · ');
+  const people=dashPeople(b);
+  return `<tr><td><div class="td-name tax-nw">${dashDay(b.checkin)}</div>${when?`<div class="td-sub">${when}</div>`:''}</td><td class="tax-nw" data-l="Sale">${dashDay(b.checkout)}</td><td data-l="Noches">${b.nights}</td><td>${escapeHtml(dashPropName(b))}</td><td><div class="td-name">${escapeHtml(dashGuestName(b))}${people?` <span class="td-sub">· ${people}</span>`:''}</div>${ref?`<div class="td-sub">${ref}</div>`:''}</td><td>${dashRegBadge(b)}</td></tr>`;
+}
+function dashToggle(kind){DASH_OPEN[kind]=!DASH_OPEN[kind];renderDashBookings();}
+function renderDashBookings(){
+  const {today,live}=DASH;
+  const fill=(kind,rows,max,emptyMsg,moreTxt)=>{
+    const body=document.getElementById(kind==='up'?'dashUpBody':'dashPastBody'),more=document.getElementById(kind==='up'?'dashUpMore':'dashPastMore');
+    const open=DASH_OPEN[kind],list=open?rows:rows.slice(0,max);
+    body.innerHTML=list.length?list.map(dashBookingRow).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">${emptyMsg}</td></tr>`;
+    more.innerHTML=rows.length>max?`<button class="btn btn-ghost btn-sm" onclick="dashToggle('${kind}')">${open?'Ver menos':moreTxt+' ('+rows.length+')'}</button>`:'';
+  };
+  fill('up',live.filter(b=>b.checkout>today),DASH_UP_ROWS,'No hay reservaciones próximas','Ver todas las próximas');
+  fill('past',live.filter(b=>b.checkout<=today).reverse(),DASH_PAST_ROWS,'Aún no hay reservaciones pasadas','Ver todas las pasadas');
+}
+function renderDashboard(){
+  const {today,props,live}=DASH,tomorrow=dashAdd(today,1),el=id=>document.getElementById(id);
+  const now=dashDate(today),y=now.getFullYear(),mo=now.getMonth();
+  const none=t=>`<div class="dash-none">${t}</div>`;
+  // Propiedades que se muestran: las activas y las que todavía tienen reservaciones
+  const shown=props.filter(p=>p.active||live.some(b=>b.propertyId===p.propertyId&&b.checkout>today));
+  const empty=!props.length&&!live.length;
+  el('dashEmpty').style.display=empty?'':'none';
+  el('dashMain').style.display=empty?'none':'';
+
+  // ── Hoy y mañana ──
+  const title=now.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  el('dashTodayTitle').textContent='Hoy, '+title.replace(',','');
+  const arrivals=live.filter(b=>b.checkin===today||b.checkin===tomorrow);
+  const staying=live.filter(b=>b.checkin<today&&b.checkout>today);
+  const departures=live.filter(b=>b.checkout===today||b.checkout===tomorrow).sort((a,b)=>a.checkout<b.checkout?-1:a.checkout>b.checkout?1:0);
+  const nextIn=live.find(b=>b.checkin>tomorrow),nextOut=live.filter(b=>b.checkout>tomorrow&&b.checkin<=today).sort((a,b)=>a.checkout<b.checkout?-1:1)[0];
+  el('dashArrivals').innerHTML=arrivals.length?arrivals.map(b=>{
+    const h=dashHour(b.guest&&b.guest.horaLlegada);
+    return dashItem(b,dashIn(b.checkin),dashNightsTxt(b.nights)+' · sale el '+dashDay(b.checkout)+(h?' · avisó que llega a las '+escapeHtml(h):''));
+  }).join(''):none(nextIn?'Sin llegadas hoy ni mañana. La próxima es el '+dashDay(nextIn.checkin)+' en '+escapeHtml(dashPropName(nextIn))+'.':'Sin llegadas hoy ni mañana, y no hay más reservaciones por llegar.');
+  el('dashStaying').innerHTML=staying.length?staying.map(b=>{
+    const left=dashDiff(today,b.checkout);
+    return dashItem(b,'',b.checkout===tomorrow?'Sale mañana':'Sale el '+dashDay(b.checkout)+' · le quedan '+dashNightsTxt(left));
+  }).join(''):none(arrivals.some(b=>b.checkin===today)?'Nadie más hospedado: solo las llegadas de hoy.':'Nadie hospedado en este momento.');
+  el('dashDepartures').innerHTML=departures.length?departures.map(b=>{
+    const p=props.find(x=>x.propertyId===b.propertyId),h=dashHour(p&&p.checkoutTime);
+    const sameDay=live.find(x=>x.propertyId===b.propertyId&&x.checkin===b.checkout&&x.bookingId!==b.bookingId);
+    return dashItem(b,dashIn(b.checkout),'Estuvo '+dashNightsTxt(b.nights)+(h?' · salida a las '+escapeHtml(h):'')+(sameDay?' · <b>ese mismo día llega otro huésped</b>':''));
+  }).join(''):none(nextOut?'Sin salidas hoy ni mañana. La próxima es el '+dashDay(nextOut.checkout)+' en '+escapeHtml(dashPropName(nextOut))+'.':'Sin salidas hoy ni mañana.');
+
+  // ── Pendientes ──
+  const pending=dashPendingList(),calErrors=props.filter(p=>p.active&&p.icalError);
+  const TODO={reg:'Sin registro del huésped',docs:'Sin identificación',verify:'Sin verificar',codes:'Sin códigos de acceso'};
+  el('dashPendingBody').innerHTML='<div class="dash-pad">'+((pending.length||calErrors.length)?
+    pending.map(({b,todo})=>{
+      const when=b.checkin<today?(b.checkout===today?'Sale hoy':'Hospedado ahora'):dashIn(b.checkin)+' · '+dashDay(b.checkin);
+      const acts=[];
+      if(todo.includes('reg'))acts.push(`<button class="btn btn-secondary btn-sm" onclick="dashCopyLink('${b.bookingId}')" title="Copia el link de registro para mandárselo al huésped">🔗 Copiar link de registro</button>`);
+      if(b.guest&&(todo.includes('verify')||todo.includes('docs')))acts.push(`<button class="btn btn-secondary btn-sm" onclick="openGuestDetail('${b.guest.guestId}')">Revisar huésped</button>`);
+      if(todo.includes('codes'))acts.push(`<button class="btn btn-secondary btn-sm" onclick="openAccessCodesModal('${b.bookingId}')">🔑 Poner códigos</button>`);
+      return `<div class="dash-item"><div class="dash-item-main"><div class="td-name">${escapeHtml(dashPropName(b))} <span class="td-sub">· ${when}</span></div><div class="dash-item-guest">${escapeHtml(dashGuestName(b))}</div><div class="dash-item-side" style="margin-top:6px">${todo.map(t=>`<span class="badge ${t==='reg'?'badge-coral':'badge-gold'}">${TODO[t]}</span>`).join('')}</div></div><div class="dash-item-side">${acts.join('')}</div></div>`;
+    }).join('')+
+    calErrors.map(p=>`<div class="dash-item"><div class="dash-item-main"><div class="td-name">${escapeHtml(p.name||'—')}</div><div class="dash-item-guest">No se pudo leer su calendario; puede haber reservaciones que no aparecen aquí.</div><div class="td-sub">${escapeHtml(p.icalError)}</div></div><div class="dash-item-side"><button class="btn btn-secondary btn-sm" onclick="showView('properties')">Ver propiedad</button></div></div>`).join('')
+    :none('✓ Todo en orden: no falta nada en las reservaciones de los próximos 14 días.'))+'</div>';
+
+  // ── Ocupación: este mes y el siguiente ──
+  const m2=new Date(y,mo+1,1,12),y2=m2.getFullYear(),mo2=m2.getMonth();
+  const winEnd=dashAdd(today,DASH_DAYS),occEnd=dashIso(new Date(y2,mo2+1,1,12));
+  const nights=dashNightMap(dashIso(new Date(y,mo,1,12)),occEnd>winEnd?occEnd:winEnd);
+  const occOf=(yy,mm)=>{
+    const days=new Date(yy,mm+1,0).getDate(),pre=yy+'-'+String(mm+1).padStart(2,'0');
+    const rows=shown.map(p=>{let n=0;(nights[p.propertyId]||new Map()).forEach((_,d)=>{if(d.startsWith(pre))n++;});return {p,n};});
+    const total=rows.reduce((s,r)=>s+r.n,0),cap=days*rows.length;
+    return {days,rows,total,cap,pct:cap?Math.round(total*100/cap):0};
+  };
+  const occNow=occOf(y,mo),occNext=occOf(y2,mo2);
+  const occHtml=(o,yy,mm)=>`<div><h4>${dashMonthName(yy,mm)[0].toUpperCase()+dashMonthName(yy,mm).slice(1)} <span>${o.pct}% · ${o.total} de ${o.cap} noches</span></h4>`+
+    o.rows.map(r=>{const pct=Math.round(r.n*100/o.days);return `<div class="hbar"><div class="hbar-name">${escapeHtml(r.p.name||'—')}</div><div class="hbar-val">${pct}% <small>· ${r.n} de ${o.days} noches</small></div><div class="hbar-track"><div class="hbar-fill" style="width:${pct}%${r.n?'':';min-width:0'}"></div></div></div>`;}).join('')+'</div>';
+  el('dashOccBody').innerHTML=shown.length?occHtml(occNow,y,mo)+occHtml(occNext,y2,mo2):none('Agrega una propiedad para ver su ocupación.');
+
+  // ── Línea de tiempo: una fila por propiedad, un cuadro por noche ──
+  const days=Array.from({length:DASH_DAYS},(_,i)=>dashAdd(today,i));
+  el('dashTlRange').textContent='Del '+dashDay(days[0])+' al '+dashDay(days[DASH_DAYS-1]);
+  el('dashTimeline').innerHTML=shown.length?'<div class="dash-tl-in"><div class="dash-tl-row"><div class="dash-tl-name"></div>'+
+    days.map(d=>{const dt=dashDate(d),wd=dt.getDay();return `<div class="dash-tl-day${d===today?' today':(wd===0||wd===6?' we':'')}" title="${dashDay(d)}">${dt.toLocaleDateString('es-MX',{weekday:'narrow'})}<br>${dt.getDate()}</div>`;}).join('')+'</div>'+
+    shown.map(p=>{const m=nights[p.propertyId]||new Map();
+      return `<div class="dash-tl-row"><div class="dash-tl-name" title="${escapeHtml(p.name||'')}"><span>${escapeHtml(p.name||'—')}</span></div>`+days.map(d=>{const b=m.get(d);
+        return b?`<div class="dash-tl-cell on${b.checkin===d?' first':''}" title="${escapeHtml(dashGuestName(b)+' · '+dashDay(b.checkin)+' → '+dashDay(b.checkout)+' · '+dashNightsTxt(b.nights))}"></div>`:`<div class="dash-tl-cell" title="${dashDay(d)} · libre"></div>`;}).join('')+'</div>';
+    }).join('')+'</div>':'';
+
+  // ── Cifras de arriba ──
+  const inHouse=live.filter(b=>b.checkin<=today&&b.checkout>today),week=dashAdd(today,7);
+  const soon=live.filter(b=>b.checkin>=today&&b.checkin<week),nextArr=live.find(b=>b.checkin>=today);
+  const nPend=pending.length+calErrors.length;
+  el('stat-now').textContent=new Set(inHouse.map(b=>b.propertyId)).size;
+  el('stat-now-sub').textContent=shown.length?'de '+dashCount(shown.length,'propiedad','propiedades'):'';
+  el('stat-arrivals').textContent=soon.length;
+  el('stat-arrivals-sub').textContent=nextArr?'Próxima: '+dashDay(nextArr.checkin):'Sin llegadas programadas';
+  el('stat-occ').textContent=shown.length?occNow.pct+'%':'—';
+  el('stat-occ-label').textContent='Ocupación de '+dashMonthName(y,mo);
+  el('stat-occ-sub').textContent=shown.length?occNow.total+' de '+occNow.cap+' noches':'';
+  el('stat-pending').textContent=nPend;
+  el('stat-pending').className='stat-val '+(nPend?'coral':'green');
+  el('stat-pending-sub').textContent=nPend?'Requieren tu atención':'Todo en orden';
+  renderDashBookings();
+}
+// Impuestos en el dashboard: solo dueños. Si el endpoint no responde (403, 503…) la tarjeta no aparece.
+async function loadDashTaxes(){
+  const box=document.getElementById('dashTaxes');
+  if(!ME||ME.userRole==='member'){box.style.display='none';return;}
   try{
-    const rows=await l.load();
-    body.innerHTML=rows.length?rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${n}" style="text-align:center;color:var(--muted);padding:2rem">Sin registros</td></tr>`;
-  }catch(e){body.innerHTML='';toast('Error: '+e.message,'error');}
+    const now=new Date(),y=now.getFullYear();
+    // En enero todavía se declara diciembre del año anterior
+    const years=await Promise.all((now.getMonth()===0?[y-1,y]:[y]).map(v=>api('GET','/taxes?year='+v)));
+    if(!years.some(t=>t.coverage?.to||t.returns.length||t.months.some(m=>m.income>0))){box.style.display='none';return;}
+    let due=0,until='',next=null;
+    years.forEach(t=>{
+      const unpaid=t.returns.filter(r=>!r.paid&&r.total>0),u=unpaid.map(r=>r.validUntil).filter(Boolean).sort()[0];
+      due+=unpaid.reduce((s,r)=>s+r.total,0);
+      if(u&&(!until||u<until))until=u;
+      if(!next)next=t.months.find(m=>taxStatus(m,t).key==='pending')||null;
+    });
+    const late=until&&String(until).slice(0,10)<dashIso(now),nextDue=next&&taxDueDate(next.period),nextLate=next&&now>nextDue;
+    document.getElementById('dashTaxesBody').innerHTML=
+      `<div class="tax-line"><span>Por pagar al SAT${until?` <span class="badge ${late?'badge-coral':'badge-gold'}">${late?'Venció el ':'Vence el '}${taxDay(until)}</span>`:''}</span><span class="tax-amount"${due?' style="color:var(--coral)"':''}>${due?pesos(due):'Nada por pagar'}</span></div>`+
+      `<div class="tax-line" style="border-bottom:none"><span>Siguiente declaración${next?` <span class="badge ${nextLate?'badge-coral':'badge-gold'}">${nextLate?'Venció el ':'Vence el '}${taxDay(nextDue)}</span>`:''}</span><span class="tax-amount">${next?taxMonthName(next.period):'Al corriente'}</span></div>`;
+    box.style.display='';
+  }catch(e){box.style.display='none';}
 }
-document.addEventListener('click',e=>{const c=e.target.closest('.stat-card[data-list]');if(c)showDashList(c.dataset.list);});
-document.addEventListener('keydown',e=>{const c=e.target.closest?.('.stat-card[data-list]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showDashList(c.dataset.list);}});
+// Las cifras de arriba llevan a su sección
+function dashGoto(card){document.getElementById(card.dataset.goto)?.scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('click',e=>{const c=e.target.closest('.stat-card[data-goto]');if(c)dashGoto(c);});
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('.stat-card[data-goto]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();dashGoto(c);}});
 
 async function loadProperties(){
   try{PROPERTIES=await api('GET','/properties');renderProperties();populatePropertySelects();}
@@ -994,7 +1412,7 @@ async function rereadId(guestId,btn){
 }
 function row(k,v){return v?`<div class="detail-row"><span class="detail-key">${k}</span><span class="detail-val">${v}</span></div>`:''; }
 function closeGuestModal(){document.getElementById('guestModal').classList.remove('open');currentGuestId=null;}
-async function quickVerify(guestId,current){try{await api('PATCH',`/guests/${guestId}`,{verified:!current});toast(!current?'Verificado ✓':'Verificación removida','success');loadGuests();}catch(e){toast('Error: '+e.message,'error');}}
+async function quickVerify(guestId,current){try{await api('PATCH',`/guests/${guestId}`,{verified:!current});toast(!current?'Verificado ✓':'Verificación removida','success');loadGuests();loadDashboard();}catch(e){toast('Error: '+e.message,'error');}}
 async function toggleVerifyGuest(){if(!currentGuestId)return;const g=ALL_GUESTS.find(x=>x.guestId===currentGuestId);await quickVerify(currentGuestId,!!g?.verified);openGuestDetail(currentGuestId);}
 async function confirmDeleteGuest(){
   if(!currentGuestId||!confirm('¿Eliminar este huésped y sus documentos?'))return;
@@ -1152,6 +1570,7 @@ async function saveAccessCodes(){
     closeAccessCodesModal();
     toast('Códigos de acceso actualizados ✓','success');
     loadBookings();
+    loadDashboard();
   }catch(e){toast('Error actualizando códigos: '+e.message,'error');}
 }
 // ── Genera o recupera link corto y lo muestra ────────────────
@@ -1397,6 +1816,225 @@ async function deleteUser(id){
   if(!confirm('¿Quitar a '+email+' de la cuenta? Ya no podrá iniciar sesión.')) return;
   try{ await api('DELETE','/users/'+id); toast('Usuario quitado','success'); loadUsers(); }
   catch(e){ toast('Error: '+e.message,'error'); }
+}
+
+// ── Impuestos (api/taxes.php): resumen mensual, facturas de gastos, declaraciones y reparto ──
+let TAX=null,TAX_TAB='summary',TAX_RETURN_ID=null;
+const TAX_PAY_FORMS={'01':'Efectivo','02':'Cheque','03':'Transferencia','04':'Tarjeta de crédito','28':'Tarjeta de débito','99':'Por definir'};
+const money=n=>(Number(n)||0).toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const pesos=n=>'$'+Math.round(Number(n)||0).toLocaleString('es-MX');
+function taxMonthName(p){const s=new Date(p+'-15T12:00:00').toLocaleDateString('es-MX',{month:'long'});return s[0].toUpperCase()+s.slice(1);}
+function taxDay(v){if(!v)return '';const d=v instanceof Date?v:new Date(String(v).slice(0,10)+'T12:00:00');return d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});}
+function taxToday(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+// La declaración mensual vence el día 17 del mes siguiente
+function taxDueDate(p){const [y,m]=p.split('-').map(Number);return new Date(y,m,17,12);}
+// IVA como lo calcula el formulario del SAT (pesos sin centavos)
+function taxIva(m){const caused=Math.round(m.income*0.16),cred=Math.round(m.creditable),wh=Math.round(m.ivaWithheld);return {caused,cred,wh,due:Math.max(0,caused-cred-wh),favor:Math.max(0,cred+wh-caused)};}
+function taxReturnsOf(p,T=TAX){return T.returns.filter(r=>r.period===p&&r.regime==='Plataformas');}
+function taxStatus(m,T=TAX){
+  const rs=taxReturnsOf(m.period,T),cur=taxToday().slice(0,7);
+  if(rs.length){
+    const unpaid=rs.filter(r=>!r.paid&&r.total>0);
+    if(unpaid.length){const until=unpaid.map(r=>r.validUntil).filter(Boolean).sort()[0];return {key:'unpaid',cls:'badge-coral',text:'Por pagar '+pesos(unpaid.reduce((s,r)=>s+r.total,0))+(until?' · vence '+taxDay(until).replace(/ d{4}$/,''):'')};}
+    return {key:'done',cls:'badge-green',text:rs.some(r=>r.total>0)?'Pagada':'Presentada'};
+  }
+  if(m.period>=cur) return {key:'open',cls:'badge-blue',text:'Mes en curso'};
+  const first=T.months.find(x=>x.income>0);
+  if(!first||m.period<first.period) return {key:'none',cls:'',text:'Sin actividad'};
+  const due=taxDueDate(m.period),late=new Date()>due;
+  return {key:'pending',cls:late?'badge-coral':'badge-gold',text:(late?'Sin presentar · venció el ':'Por presentar · vence el ')+taxDay(due)};
+}
+function taxBadge(s){return s.cls?`<span class="badge ${s.cls}">${escapeHtml(s.text)}</span>`:`<span class="tax-note">${escapeHtml(s.text)}</span>`;}
+function taxPropOptions(sel){return '<option value="">Sin asignar</option>'+TAX.properties.map(p=>`<option value="${p.propertyId}"${p.propertyId===sel?' selected':''}>${escapeHtml(p.name)}</option>`).join('');}
+function taxTab(name){
+  TAX_TAB=name;
+  document.querySelectorAll('#taxTabs .tax-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  document.querySelectorAll('#view-taxes .tax-pane').forEach(p=>p.classList.toggle('active',p.id==='tax-'+name));
+}
+async function loadTaxes(){
+  const ySel=document.getElementById('taxYear');
+  if(!ySel.options.length){const y=new Date().getFullYear();ySel.innerHTML=[y,y-1].map(v=>`<option>${v}</option>`).join('');}
+  try{
+    TAX=await api('GET','/taxes?year='+ySel.value);
+    renderTaxSummary();renderTaxMonthOptions();renderTaxMonth();renderTaxInvoices();renderTaxReturns();renderTaxSplitOptions();renderTaxSplit();renderTaxListings();
+  }catch(e){toast(e.message,'error');}
+}
+function renderTaxSummary(){
+  const ms=TAX.months,sum=k=>ms.reduce((s,m)=>s+m[k],0);
+  document.getElementById('tx-income').textContent=money(sum('income'));
+  document.getElementById('tx-withheld').textContent=money(sum('ivaWithheld')+sum('isrWithheld'));
+  const unpaid=TAX.returns.filter(r=>!r.paid&&r.total>0),until=unpaid.map(r=>r.validUntil).filter(Boolean).sort()[0];
+  document.getElementById('tx-due').textContent=pesos(unpaid.reduce((s,r)=>s+r.total,0));
+  document.getElementById('tx-due-label').textContent=unpaid.length?'Por pagar al SAT'+(until?' · vence el '+taxDay(until):''):'Por pagar al SAT';
+  const next=ms.find(m=>taxStatus(m).key==='pending');
+  document.getElementById('tx-next').textContent=next?taxMonthName(next.period):'Al corriente';
+  document.getElementById('tx-next-label').textContent=next?'Siguiente declaración · vence el '+taxDay(taxDueDate(next.period)):'Siguiente declaración';
+  const c=TAX.coverage;
+  document.getElementById('tx-coverage').textContent=c.to?'Reporte de Airbnb cargado hasta el '+taxDay(c.to):'Aún no hay datos: ve a “Cargar datos”';
+  const tot={income:0,ivaCollected:0,ivaWithheld:0,creditable:0,due:0,isrWithheld:0,deposited:0};
+  const rows=ms.filter(m=>taxStatus(m).key!=='none').map(m=>{const v=taxIva(m);['income','ivaCollected','ivaWithheld','creditable','isrWithheld','deposited'].forEach(k=>tot[k]+=m[k]);tot.due+=v.due;
+    return `<tr><td><a href="#taxes" class="tax-link" onclick="event.preventDefault();openTaxMonth('${m.period}')">${taxMonthName(m.period)}</a></td><td class="num">${money(m.income)}</td><td class="num">${money(m.ivaWithheld)}</td><td class="num">${money(m.creditable)}</td><td class="num"><b>${pesos(v.due)}</b></td><td class="num">${money(m.isrWithheld)}</td><td class="num">${money(m.deposited)}</td><td>${taxBadge(taxStatus(m))}</td></tr>`;});
+  rows.push(`<tr class="tax-total"><td>Total</td><td class="num">${money(tot.income)}</td><td class="num">${money(tot.ivaWithheld)}</td><td class="num">${money(tot.creditable)}</td><td class="num">${pesos(tot.due)}</td><td class="num">${money(tot.isrWithheld)}</td><td class="num">${money(tot.deposited)}</td><td></td></tr>`);
+  document.getElementById('taxMonthsBody').innerHTML=rows.length>1?rows.join(''):'<tr class="loading-row"><td colspan="8">Aún no hay movimientos en este año</td></tr>';
+}
+function openTaxMonth(p){document.getElementById('taxMonthSel').value=p;renderTaxMonth();taxTab('month');}
+function renderTaxMonthOptions(){
+  const sel=document.getElementById('taxMonthSel'),prev=sel.value,ms=TAX.months;
+  sel.innerHTML=ms.map(m=>`<option value="${m.period}">${taxMonthName(m.period)} ${m.period.slice(0,4)}</option>`).join('');
+  const pending=ms.find(m=>taxStatus(m).key==='pending');
+  sel.value=ms.some(m=>m.period===prev)?prev:(pending||ms[ms.length-1]).period;
+}
+function taxInvoiceFlags(i){
+  let f='';
+  if(i.receiverRegime!=='625') f+=` <span class="badge badge-gold" title="La factura no está emitida a tu régimen de plataformas">Régimen ${escapeHtml(i.receiverRegime||'?')}</span>`;
+  if(i.payForm==='01'&&i.total>2000) f+=' <span class="badge badge-coral" title="Los pagos en efectivo de más de $2,000 no son deducibles">Efectivo</span>';
+  return f;
+}
+function renderTaxMonth(){
+  const p=document.getElementById('taxMonthSel').value,m=TAX.months.find(x=>x.period===p);if(!m)return;
+  const v=taxIva(m),st=taxStatus(m),inv=TAX.invoices.filter(i=>i.period===p);
+  document.getElementById('taxMonthStatus').innerHTML=taxBadge(st);
+  const line=(k,val,strong)=>`<div class="tax-line${strong?' strong':''}"><span>${k}</span><span class="tax-amount">${val}</span></div>`;
+  document.getElementById('taxSheet').innerHTML=
+    '<div class="tax-group">ISR · Plataformas tecnológicas</div>'+
+    line('Ingresos por hospedaje cobrados por medio de la plataforma',pesos(m.income))+
+    line('Ingresos cobrados directamente al huésped','$0')+
+    line('ISR retenido por la plataforma',pesos(m.isrWithheld))+
+    '<div class="tax-group">IVA · Plataformas tecnológicas</div>'+
+    line('Ingresos por hospedaje a la tasa del 16%',pesos(m.income))+
+    line('IVA acreditable del periodo',pesos(v.cred))+
+    line('IVA retenido por la plataforma',pesos(v.wh))+
+    line(v.favor?'Saldo a favor estimado':'IVA a cargo estimado',pesos(v.favor||v.due),true)+
+    `<p class="viz-note" style="margin:16px 0 0">Fecha límite: ${taxDay(taxDueDate(p))}. Después de esa fecha el SAT agrega actualización y recargos.`+
+    (m.other?` Este mes hubo otros movimientos por ${money(m.other)} (cancelaciones o resoluciones) que no están incluidos en los ingresos: revísalos con tu contador.`:'')+'</p>';
+  const [y,mo]=p.split('-').map(Number),lastDay=p+'-'+String(new Date(y,mo,0).getDate()).padStart(2,'0'),cov=TAX.coverage.to;
+  const ok=b=>b?'<span class="tax-ok">Listo.</span> ':'<span class="tax-miss">Falta.</span> ';
+  document.getElementById('taxChecklist').innerHTML=[
+    ok(cov&&cov>=lastDay)+(cov?'El reporte de Airbnb cargado llega al '+taxDay(cov)+'.':'Carga el reporte de Airbnb.')+' Debe cubrir hasta el último día del mes.',
+    ok(inv.length>0)+`Facturas de gastos del mes: ${inv.length} cargadas, ${inv.filter(i=>i.creditable).length} marcadas para acreditar.`,
+    'Compara los ingresos con la constancia de retenciones que Airbnb emite los primeros días del mes siguiente (portal del SAT, CFDI de retenciones recibidas).',
+    'Presenta la declaración en el portal del SAT y registra aquí el acuse.',
+    'Paga la línea de captura antes de su vigencia y marca la declaración como pagada.'
+  ].map(t=>'<li>'+t+'</li>').join('');
+  document.getElementById('taxMonthInvTotal').textContent=inv.length?'IVA marcado para acreditar: '+money(m.creditable):'';
+  document.getElementById('taxMonthInvBody').innerHTML=inv.length?inv.map(i=>`<tr><td><input type="checkbox" class="tax-check" aria-label="Acreditar" ${i.creditable?'checked':''} onchange="patchTaxInvoice(${i.id},{creditable:this.checked})" /></td><td class="td-sub tax-nw">${taxDay(i.date)}</td><td><div class="td-name">${escapeHtml(i.issuerName)}</div>${taxInvoiceFlags(i)}</td><td class="td-sub tax-concept" title="${escapeHtml(i.concept)}">${escapeHtml(i.concept)}</td><td class="num">${money(i.iva)}</td><td class="num">${money(i.total)}</td><td><select class="search-select" aria-label="Propiedad" onchange="patchTaxInvoice(${i.id},{propertyId:this.value})">${taxPropOptions(i.propertyId)}</select></td></tr>`).join(''):'<tr class="loading-row"><td colspan="7">Sin facturas de gastos cargadas para este mes</td></tr>';
+}
+function renderTaxInvoices(){
+  const inv=TAX.invoices,months=TAX.months.map(m=>m.period);
+  document.getElementById('taxInvTotal').textContent=inv.length?inv.length+' facturas · IVA marcado para acreditar: '+money(inv.reduce((s,i)=>s+(i.creditable?i.iva:0),0)):'';
+  document.getElementById('taxInvBody').innerHTML=inv.length?inv.map(i=>`<tr><td><input type="checkbox" class="tax-check" aria-label="Acreditar" ${i.creditable?'checked':''} onchange="patchTaxInvoice(${i.id},{creditable:this.checked})" /></td><td><select class="search-select" aria-label="Mes" onchange="patchTaxInvoice(${i.id},{period:this.value})">${months.map(p=>`<option value="${p}"${p===i.period?' selected':''}>${taxMonthName(p)}</option>`).join('')}</select></td><td class="td-sub tax-nw">${taxDay(i.date)}</td><td><div class="td-name">${escapeHtml(i.issuerName)}</div>${taxInvoiceFlags(i)}</td><td class="td-sub tax-concept" title="${escapeHtml(i.concept)}">${escapeHtml(i.concept)}</td><td class="num">${money(i.subtotal)}</td><td class="num">${money(i.iva)}</td><td class="td-sub">${escapeHtml(TAX_PAY_FORMS[i.payForm]||i.payForm)}</td><td><select class="search-select" aria-label="Propiedad" onchange="patchTaxInvoice(${i.id},{propertyId:this.value})">${taxPropOptions(i.propertyId)}</select></td></tr>`).join(''):'<tr class="loading-row"><td colspan="9">Aún no hay facturas de gastos. Súbelas en “Cargar datos”.</td></tr>';
+}
+async function patchTaxInvoice(id,changes){
+  try{await api('PATCH','/taxes?action=invoice&id='+id,changes);await loadTaxes();}
+  catch(e){toast('Error: '+e.message,'error');loadTaxes();}
+}
+function renderTaxReturns(){
+  const rs=TAX.returns;
+  document.getElementById('taxReturnsBody').innerHTML=rs.length?rs.map(r=>{
+    const pay=r.paid?`<span class="badge badge-green">Pagada${r.paidOn?' el '+taxDay(r.paidOn):''}</span>`:r.total>0?`<span class="badge badge-coral">Por pagar${r.validUntil?' · vence '+taxDay(r.validUntil):''}</span> <button class="btn btn-secondary btn-sm" onclick="markReturnPaid('${r.returnId}')">Marcar pagada</button>`:'<span class="tax-note">Sin pago</span>';
+    return `<tr><td>${taxMonthName(r.period)}</td><td class="td-sub">${escapeHtml(r.regime)}</td><td class="td-sub">${escapeHtml(r.kind)}</td><td class="td-sub tax-nw">${taxDay(r.filedOn)}</td><td class="td-sub" style="font-family:var(--mono,monospace)">${escapeHtml(r.operationNumber)}</td><td class="num">${pesos(r.income)}</td><td class="num">${pesos(r.iva)}</td><td class="num">${pesos(r.surcharges)}</td><td class="num"><b>${pesos(r.total)}</b></td><td>${pay}</td><td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" onclick="openReturnModal('${r.returnId}')">Editar</button></td></tr>`;}).join(''):'<tr class="loading-row"><td colspan="11">Aún no hay declaraciones registradas</td></tr>';
+}
+function openReturnModal(id,fromMonth){
+  TAX_RETURN_ID=id||null;
+  const r=id?TAX.returns.find(x=>x.returnId===id):null,f=document.getElementById('returnForm');f.reset();
+  const set=(k,v)=>document.getElementById(k).value=v==null?'':v;
+  document.getElementById('returnModalTitle').textContent=r?'Editar declaración':'Registrar declaración';
+  document.getElementById('btnDeleteReturn').style.display=r?'':'none';
+  if(r){set('rtPeriod',r.period);set('rtFiled',r.filedOn);set('rtRegime',r.regime);set('rtKind',r.kind.startsWith('Complementaria')?'Complementaria':'Normal');set('rtOp',r.operationNumber);set('rtIncome',r.income);set('rtIva',r.iva);set('rtSur',r.surcharges);set('rtTotal',r.total);set('rtValid',r.validUntil);set('rtPaidOn',r.paidOn);set('rtNotes',r.notes);document.getElementById('rtPaid').checked=r.paid;}
+  else{
+    set('rtFiled',taxToday());
+    if(fromMonth){const p=document.getElementById('taxMonthSel').value,m=TAX.months.find(x=>x.period===p),v=taxIva(m);set('rtPeriod',p);set('rtIncome',Math.round(m.income));set('rtIva',v.due);set('rtTotal',v.due);if(taxReturnsOf(p).length)set('rtKind','Complementaria');}
+  }
+  document.getElementById('returnModal').classList.add('open');
+}
+function closeReturnModal(){document.getElementById('returnModal').classList.remove('open');}
+async function saveReturn(){
+  const val=k=>document.getElementById(k).value.trim();
+  if(!val('rtPeriod')){toast('Elige el mes declarado','error');return;}
+  const paid=document.getElementById('rtPaid').checked||!!val('rtPaidOn');
+  const data={period:val('rtPeriod'),filedOn:val('rtFiled'),regime:val('rtRegime'),kind:val('rtKind'),operationNumber:val('rtOp'),income:Number(val('rtIncome'))||0,iva:Number(val('rtIva'))||0,surcharges:Number(val('rtSur'))||0,total:Number(val('rtTotal'))||0,validUntil:val('rtValid'),paid,paidOn:paid?val('rtPaidOn'):'',notes:val('rtNotes')};
+  const btn=document.getElementById('btnSaveReturn');btn.disabled=true;
+  try{
+    if(TAX_RETURN_ID) await api('PATCH','/taxes?action=return&id='+TAX_RETURN_ID,data); else await api('POST','/taxes?action=return',data);
+    closeReturnModal();toast('Declaración guardada','success');loadTaxes();
+  }catch(e){toast('Error: '+e.message,'error');}
+  finally{btn.disabled=false;}
+}
+async function markReturnPaid(id){
+  try{await api('PATCH','/taxes?action=return&id='+id,{paid:true,paidOn:taxToday()});toast('Marcada como pagada','success');loadTaxes();}
+  catch(e){toast('Error: '+e.message,'error');}
+}
+async function deleteReturn(){
+  if(!TAX_RETURN_ID||!confirm('¿Quitar esta declaración del registro? No cambia nada en el SAT.'))return;
+  try{await api('DELETE','/taxes?action=return&id='+TAX_RETURN_ID);closeReturnModal();toast('Declaración quitada','success');loadTaxes();}
+  catch(e){toast('Error: '+e.message,'error');}
+}
+// Reparto: lo que deja cada anuncio ya sin el IVA que se paga al SAT y sin el ISR anual estimado
+function renderTaxSplitOptions(){
+  const sel=document.getElementById('taxSplitListing'),prev=sel.value;
+  sel.innerHTML=TAX.listings.map(l=>{const pr=TAX.properties.find(p=>p.propertyId===l.propertyId);return `<option value="${escapeHtml(l.name)}">${escapeHtml(pr?pr.name+' · '+l.name:l.name)}</option>`;}).join('');
+  if(TAX.listings.some(l=>l.name===prev)) sel.value=prev;
+  document.getElementById('taxIsrRate').value=TAX.settings.isrRate;
+}
+function taxSplitRows(){
+  const name=document.getElementById('taxSplitListing').value,l=TAX.listings.find(x=>x.name===name);if(!l)return {l:null,rows:[]};
+  const rate=Math.max(0,TAX.settings.isrRate-4)/100,rows=[];
+  TAX.months.forEach(m=>{const c=m.byListing.find(x=>x.listing===name);if(!c)return;
+    const cred=l.propertyId?TAX.invoices.filter(i=>i.period===m.period&&i.creditable&&i.propertyId===l.propertyId).reduce((s,i)=>s+i.iva,0):0;
+    const ivaSat=Math.max(0,c.ivaCollected-c.ivaWithheld-cred),deliver=c.deposited-ivaSat,isr=c.income*rate;
+    rows.push({period:m.period,income:c.income,deposited:c.deposited,ivaSat,deliver,isr,net:deliver-isr});});
+  return {l,rows};
+}
+function renderTaxSplit(){
+  const {l,rows}=taxSplitRows(),body=document.getElementById('taxSplitBody');
+  if(!l){document.getElementById('taxSplitTitle').textContent='Reparto';body.innerHTML='<tr class="loading-row"><td colspan="7">Carga el reporte de Airbnb para ver el reparto</td></tr>';return;}
+  const pr=TAX.properties.find(p=>p.propertyId===l.propertyId);
+  document.getElementById('taxSplitTitle').textContent='Reparto · '+(pr?pr.name:l.name)+(l.payee?' · se entrega a '+l.payee:'');
+  const keys=['income','deposited','ivaSat','deliver','isr','net'],tot=Object.fromEntries(keys.map(k=>[k,rows.reduce((s,r)=>s+r[k],0)]));
+  const tr=(label,r,cls)=>`<tr${cls?' class="'+cls+'"':''}><td>${label}</td>${keys.map(k=>`<td class="num">${k==='net'||k==='deliver'?'<b>'+money(r[k])+'</b>':money(r[k])}</td>`).join('')}</tr>`;
+  body.innerHTML=rows.length?rows.map(r=>tr(taxMonthName(r.period),r)).join('')+tr('Total',tot,'tax-total'):'<tr class="loading-row"><td colspan="7">Sin movimientos de este anuncio en el año</td></tr>';
+}
+async function saveTaxRate(){
+  const v=Number(document.getElementById('taxIsrRate').value);
+  try{await api('PUT','/taxes?action=settings',{isrRate:v});TAX.settings.isrRate=v;renderTaxSplit();}
+  catch(e){toast('Error: '+e.message,'error');}
+}
+function exportTaxSplit(){
+  const {l,rows}=taxSplitRows();if(!l||!rows.length){toast('No hay datos para exportar','error');return;}
+  const head='Mes,Hospedaje sin IVA,Deposito de Airbnb,IVA que se paga al SAT,Para entregar,ISR anual a apartar,Para entregar ya sin ISR';
+  const csv=[head].concat(rows.map(r=>[r.period,r.income,r.deposited,r.ivaSat,r.deliver,r.isr,r.net].map((v,i)=>i?v.toFixed(2):v).join(','))).join('\n');
+  download('reparto-'+TAX.year+'.csv','\ufeff'+csv,'text/csv');
+}
+function renderTaxListings(){
+  document.getElementById('taxListingsBody').innerHTML=TAX.listings.length?TAX.listings.map((l,i)=>`<tr><td>${escapeHtml(l.name)}</td><td><select class="search-select" aria-label="Propiedad" onchange="saveTaxListing(${i})" id="taxLp${i}">${taxPropOptions(l.propertyId)}</select></td><td><input class="search-input" style="min-width:140px" id="taxLn${i}" value="${escapeHtml(l.payee)}" placeholder="Nombre (opcional)" aria-label="Se le entrega a" onchange="saveTaxListing(${i})" /></td></tr>`).join(''):'<tr class="loading-row"><td colspan="3">Los anuncios aparecen al cargar el reporte de Airbnb</td></tr>';
+}
+async function saveTaxListing(i){
+  const l=TAX.listings[i];
+  try{await api('PUT','/taxes?action=listing',{name:l.name,propertyId:document.getElementById('taxLp'+i).value,payee:document.getElementById('taxLn'+i).value.trim()});toast('Anuncio guardado','success');loadTaxes();}
+  catch(e){toast('Error: '+e.message,'error');}
+}
+function taxReadFile(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('No se pudo leer '+file.name));r.readAsText(file);});}
+async function uploadTaxAirbnb(input){
+  const file=input.files[0],out=document.getElementById('taxAirbnbResult');if(!file)return;
+  out.textContent='Cargando…';
+  try{
+    const d=await api('POST','/taxes?action=import-airbnb',{csv:await taxReadFile(file)});
+    out.textContent=`Listo: ${d.inserted} movimientos nuevos y ${d.skipped} que ya estaban, del ${taxDay(d.from)} al ${taxDay(d.to)}.`;
+    await loadTaxes();
+  }catch(e){out.textContent='No se cargó: '+e.message;}
+  input.value='';
+}
+async function uploadTaxCfdi(input){
+  const files=[...input.files],out=document.getElementById('taxCfdiResult');if(!files.length)return;
+  out.textContent='Cargando…';
+  try{
+    let d;
+    if(files.length===1&&/\.json$/i.test(files[0].name)) d=await api('POST','/taxes?action=import-cfdi',{rows:JSON.parse(await taxReadFile(files[0]))});
+    else d=await api('POST','/taxes?action=import-cfdi',{xmls:await Promise.all(files.map(async f=>({name:f.name,xml:await taxReadFile(f)})))});
+    out.textContent=`Listo: ${d.inserted} facturas nuevas y ${d.skipped} que ya estaban.`+(d.errors.length?' No se cargaron: '+d.errors.join('; ')+'.':'');
+    await loadTaxes();
+  }catch(e){out.textContent='No se cargó: '+e.message;}
+  input.value='';
 }
 
 function toast(msg,type='success'){

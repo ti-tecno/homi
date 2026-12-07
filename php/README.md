@@ -114,6 +114,10 @@ Ejemplo: `https://homi.sofiai.com.mx/acceso-salida.php?reservation=HM1234567890`
 
 Cada vez que se abre la página consulta los códigos actuales, por lo que no es necesario regenerar el enlace cuando cambie un código. Sin un número válido muestra `No disponible`.
 
+## Impuestos
+
+Desde `backoffice.php` → **Impuestos** se carga el reporte de transacciones de Airbnb y las facturas de gastos, se ve qué capturar en la declaración mensual de plataformas del SAT, se registran las declaraciones presentadas y su pago, y se calcula el reparto por propiedad. Si la base ya estaba instalada, ejecuta `migrate_taxes.sql` desde phpMyAdmin → SQL (solo crea tablas nuevas `tax_*`) y sube `api/taxes.php`, `api/taxes_lib.php`, `backoffice.php` y `backoffice.en.php`.
+
 ---
 
 ## Cómo funciona el sistema multi-tenant (SaaS)
@@ -162,6 +166,10 @@ Cada arrendador:
 | POST   | `/api/short_links.php?action=create` | Crear link corto de registro |
 | GET    | `/api/admin.php`                 | (superadmin) Listar clientes |
 | PATCH  | `/api/admin.php?id=X`            | (superadmin) Cambiar plan    |
+| GET    | `/api/taxes.php?year=AAAA`       | Impuestos: resumen del año   |
+| POST   | `/api/taxes.php?action=import-airbnb` | Cargar reporte de Airbnb (CSV) |
+| POST   | `/api/taxes.php?action=import-cfdi`   | Cargar facturas de gastos (XML) |
+| POST   | `/api/taxes.php?action=return`  | Registrar declaración presentada |
 
 ---
 
