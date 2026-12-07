@@ -497,6 +497,7 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
       </div>
 
       <div class="tax-pane active" id="tax-summary">
+        <div class="search-bar"><select class="search-select" id="taxSumListing" onchange="renderTaxSummary()" aria-label="Airbnb"></select><span class="tax-note" id="taxSumNote" style="align-self:center"></span></div>
         <div class="stats-grid" style="margin-bottom:16px">
           <div class="stat-card"><span class="stat-val sm" id="tx-income">—</span><div class="stat-label">Hospedaje cobrado en el año (sin IVA)</div></div>
           <div class="stat-card"><span class="stat-val sm" id="tx-withheld">—</span><div class="stat-label">Impuestos que ya retuvo la plataforma</div></div>
@@ -1859,14 +1860,28 @@ async function loadTaxes(){
     renderTaxSummary();renderTaxMonthOptions();renderTaxMonth();renderTaxInvoices();renderTaxReturns();renderTaxSplitOptions();renderTaxSplit();renderTaxListings();
   }catch(e){toast(e.message,'error');}
 }
+// Meses con las cifras de un solo anuncio de Airbnb. El IVA de gastos es el de las facturas
+// asignadas a la propiedad ligada al anuncio; la declaración sigue siendo la de toda la cuenta.
+function taxMonthsOf(name){
+  const l=TAX.listings.find(x=>x.name===name);
+  return TAX.months.map(m=>{const c=m.byListing.find(x=>x.listing===name)||{};
+    const cred=l&&l.propertyId?TAX.invoices.filter(i=>i.period===m.period&&i.creditable&&i.propertyId===l.propertyId).reduce((s,i)=>s+i.iva,0):0;
+    return {period:m.period,income:c.income||0,ivaCollected:c.ivaCollected||0,ivaWithheld:c.ivaWithheld||0,isrWithheld:c.isrWithheld||0,deposited:c.deposited||0,creditable:cred};});
+}
 function renderTaxSummary(){
-  const ms=TAX.months,sum=k=>ms.reduce((s,m)=>s+m[k],0);
+  const fSel=document.getElementById('taxSumListing'),prev=fSel.value;
+  fSel.innerHTML='<option value="">Todos los Airbnb</option>'+TAX.listings.map(l=>{const pr=TAX.properties.find(p=>p.propertyId===l.propertyId);return `<option value="${escapeHtml(l.name)}">${escapeHtml(pr?pr.name+' · '+l.name:l.name)}</option>`;}).join('');
+  if(TAX.listings.some(l=>l.name===prev)) fSel.value=prev;
+  fSel.parentNode.style.display=TAX.listings.length>1?'':'none';
+  const one=fSel.value;
+  document.getElementById('taxSumNote').textContent=one?'Cifras de este Airbnb. El IVA de gastos solo cuenta las facturas asignadas a su propiedad; lo que hay por pagar y las declaraciones son de toda la cuenta.':'';
+  const all=TAX.months,ms=one?taxMonthsOf(one):all,sum=k=>ms.reduce((s,m)=>s+m[k],0);
   document.getElementById('tx-income').textContent=money(sum('income'));
   document.getElementById('tx-withheld').textContent=money(sum('ivaWithheld')+sum('isrWithheld'));
   const unpaid=TAX.returns.filter(r=>!r.paid&&r.total>0),until=unpaid.map(r=>r.validUntil).filter(Boolean).sort()[0];
   document.getElementById('tx-due').textContent=pesos(unpaid.reduce((s,r)=>s+r.total,0));
   document.getElementById('tx-due-label').textContent=unpaid.length?'Por pagar al SAT'+(until?' · vence el '+taxDay(until):''):'Por pagar al SAT';
-  const next=ms.find(m=>taxStatus(m).key==='pending');
+  const next=all.find(m=>taxStatus(m).key==='pending');
   document.getElementById('tx-next').textContent=next?taxMonthName(next.period):'Al corriente';
   document.getElementById('tx-next-label').textContent=next?'Siguiente declaración · vence el '+taxDay(taxDueDate(next.period)):'Siguiente declaración';
   const c=TAX.coverage;
