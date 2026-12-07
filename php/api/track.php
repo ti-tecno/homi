@@ -34,7 +34,7 @@ $st->execute([$page]);
 $tenant = $st->fetchColumn();
 if (!$tenant) done();
 
-// Topes: una visita no pasa de 2 h ni de 40 zonas
+// Topes: una visita no pasa de 2 h, 40 zonas ni 60 elementos con clic
 $seconds = max(0, min(7200, (int)($in['seconds'] ?? 0)));
 $scroll  = max(0, min(100, (int)($in['scroll'] ?? 0)));
 $sections = [];
@@ -46,7 +46,19 @@ if (is_array($in['sections'] ?? null)) {
     }
 }
 
-$row = $pdo->prepare('SELECT id, seconds, max_scroll, sections FROM page_views WHERE view_uuid = ?');
+// Clics por elemento: {"etiqueta": veces}
+$clicks = [];
+if (is_array($in['clicks'] ?? null)) {
+    foreach (array_slice($in['clicks'], 0, 60, true) as $name => $n) {
+        $name = mb_substr(trim((string)$name), 0, 60);
+        $n    = max(0, min(500, (int)$n));
+        if ($name !== '' && $n > 0) $clicks[$name] = $n;
+    }
+}
+
+// FOR UPDATE: dos envíos seguidos de la misma visita se atienden uno tras otro, no se pisan
+$pdo->beginTransaction();
+$row = $pdo->prepare('SELECT id, seconds, max_scroll, sections, clicks FROM page_views WHERE view_uuid = ? FOR UPDATE');
 $row->execute([$view]);
 $prev = $row->fetch();
 
@@ -54,17 +66,22 @@ if ($prev) {
     // Misma visita: se queda el máximo de cada dato
     $old = json_decode($prev['sections'] ?? '', true) ?: [];
     foreach ($old as $name => $secs) $sections[$name] = max($sections[$name] ?? 0, (int)$secs);
-    $pdo->prepare('UPDATE page_views SET seconds = ?, max_scroll = ?, sections = ? WHERE id = ?')
+    $old = json_decode($prev['clicks'] ?? '', true) ?: [];
+    foreach ($old as $name => $n) $clicks[$name] = max($clicks[$name] ?? 0, (int)$n);
+    $pdo->prepare('UPDATE page_views SET seconds = ?, max_scroll = ?, sections = ?, clicks = ? WHERE id = ?')
         ->execute([
             max($seconds, (int)$prev['seconds']),
             max($scroll, (int)$prev['max_scroll']),
             json_encode($sections, JSON_UNESCAPED_UNICODE),
+            $clicks ? json_encode($clicks, JSON_UNESCAPED_UNICODE) : null,
             $prev['id'],
         ]);
+    $pdo->commit();
     done();
 }
 
 // Visita nueva
+$pdo->commit();
 $ip     = $_SERVER['REMOTE_ADDR'] ?? '';
 $ipHash = hash('sha256', $ip . '|' . JWT_SECRET);
 
@@ -83,12 +100,13 @@ $refHost = (string)(parse_url((string)($in['ref'] ?? ''), PHP_URL_HOST) ?? '');
 if ($refHost === ($_SERVER['HTTP_HOST'] ?? '')) $refHost = '';
 
 $pdo->prepare('INSERT IGNORE INTO page_views
-    (view_uuid, page_slug, tenant_uuid, visitor_uuid, ip_hash, country, region, city, lang, device, referrer, seconds, max_scroll, sections)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    (view_uuid, page_slug, tenant_uuid, visitor_uuid, ip_hash, country, region, city, lang, device, referrer, seconds, max_scroll, sections, clicks)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
     ->execute([
         strtolower($view), $page, $tenant, strtolower($visitor), $ipHash, $country, $region, $city,
         $lang, $device, mb_substr($refHost, 0, 255), $seconds, $scroll,
         json_encode($sections, JSON_UNESCAPED_UNICODE),
+        $clicks ? json_encode($clicks, JSON_UNESCAPED_UNICODE) : null,
     ]);
 done();
 

@@ -4,6 +4,8 @@
 // a la vista y con actividad reciente, se suma 1 s al total y 1 s a la zona que queda al centro de
 // la pantalla. Los acumulados se mandan a api/track.php, que guarda una fila por visita (`view`) y
 // se queda con el valor más alto, así que reenviar no duplica nada.
+// También cuenta los clics en enlaces y botones: la etiqueta es su data-click (en español, para que
+// no cambie con el idioma) o, si no tiene, su texto.
 // No rastrea navegadores automatizados ni URLs con ?notrack=1.
 (function () {
   var script = document.currentScript;
@@ -35,10 +37,11 @@
     if (!visitor) { visitor = uuid(); localStorage.setItem('homi_vid', visitor); }
   } catch (e) { visitor = visitor || uuid(); }
 
-  var seconds = 0, sections = {}, maxScroll = 0;
+  var seconds = 0, sections = {}, clicks = {}, maxScroll = 0;
   var lastActivity = Date.now();
   var dirty = true;      // hay algo sin mandar (el primer envío cuenta la visita)
   var sinceSend = 0;
+  var clickTimer = 0;
 
   function lang() {
     var l = document.documentElement.lang || (document.cookie.match(/(?:^|; )lang=(en|es)/) || [])[1] || 'es';
@@ -75,7 +78,7 @@
     dirty = false; sinceSend = 0;
     var json = JSON.stringify({
       page: page, view: view, visitor: visitor,
-      seconds: seconds, sections: sections, scroll: maxScroll,
+      seconds: seconds, sections: sections, clicks: clicks, scroll: maxScroll,
       lang: lang(), ref: document.referrer || '', w: window.innerWidth || 0
     });
     try {
@@ -102,6 +105,20 @@
     window.addEventListener(ev, active, { passive: true });
   });
   window.addEventListener('scroll', measureScroll, { passive: true });
+
+  // Clics: en captura, para contarlos aunque la página vuelva a pintar el elemento. Se manda
+  // casi enseguida (si el enlace saca al visitante de la página, lo manda antes el pagehide).
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-click],a,button') : null;
+    if (!el) return;
+    var label = el.getAttribute('data-click') || (el.textContent || '').replace(/\s+/g, ' ').trim();
+    label = label.slice(0, 60);
+    if (!label) return;
+    clicks[label] = (clicks[label] || 0) + 1;
+    dirty = true;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(send, 400);
+  }, true);
 
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') send(); else active();

@@ -41,6 +41,7 @@
   var a = document.createElement('a');
   a.href = url.href; a.lang = to; a.hreflang = to;
   a.setAttribute('aria-label', to === 'en' ? 'View in English' : 'Ver en español');
+  a.setAttribute('data-click', to === 'en' ? 'Cambiar a inglés' : 'Cambiar a español');   // etiqueta para track.js
   a.innerHTML = lang === 'en' ? '<span style="opacity:.6">ES</span> / <b>EN</b>' : '<b>ES</b> / <span style="opacity:.6">EN</span>';
   a.style.cssText = 'position:fixed;top:12px;right:12px;z-index:1000;background:#fff;color:#0E284A;padding:6px 12px;border-radius:99px;font:500 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)';
   document.body.appendChild(a);

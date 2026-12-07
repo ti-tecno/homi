@@ -1,6 +1,6 @@
 <?php
 // api/analytics.php — Visitas a las guías públicas, para el panel (vista "Visitas de guías").
-// GET ?page=slug&days=30 → totales, visitas por día, lugares y tiempo por zona de la página.
+// GET ?page=slug&days=30 → totales, visitas por día, lugares, tiempo por zona y clics de la página.
 // Los datos los escribe api/track.php. Cada cuenta ve sus páginas; superadmin ve todas.
 require_once __DIR__ . '/config.php';
 set_cors_headers();
@@ -29,7 +29,7 @@ if (!in_array($days, [7, 30, 90, 365], true)) $days = 30;
 
 // El periodo son los últimos N días contando hoy
 $from = date('Y-m-d 00:00:00', strtotime('-' . ($days - 1) . ' days'));
-$st = $pdo->prepare('SELECT visitor_uuid, ip_hash, country, region, city, seconds, max_scroll, sections, lang, device, DATE(started_at) AS day
+$st = $pdo->prepare('SELECT visitor_uuid, ip_hash, country, region, city, seconds, max_scroll, sections, clicks, lang, device, DATE(started_at) AS day
     FROM page_views WHERE page_slug = ? AND started_at >= ? ORDER BY started_at ASC');
 $st->execute([$slug, $from]);
 $rows = $st->fetchAll();
@@ -40,7 +40,7 @@ $who = fn($r) => $r['visitor_uuid'] !== '' ? $r['visitor_uuid'] : $r['ip_hash'];
 $byDay = [];
 for ($i = $days - 1; $i >= 0; $i--) $byDay[date('Y-m-d', strtotime("-$i days"))] = ['views' => 0, 'visitors' => []];
 
-$visitors = $places = $sections = $sectionViews = [];
+$visitors = $places = $sections = $sectionViews = $clicks = $clickViews = [];
 $totalSeconds = $timed = $scrollSum = 0;
 $langs   = ['es' => 0, 'en' => 0];
 $devices = ['mobile' => 0, 'tablet' => 0, 'desktop' => 0];
@@ -66,10 +66,16 @@ foreach ($rows as $r) {
         $sections[$name]     = ($sections[$name] ?? 0) + (int)$s;
         $sectionViews[$name] = ($sectionViews[$name] ?? 0) + 1;
     }
+    foreach (json_decode($r['clicks'] ?? '', true) ?: [] as $name => $n) {
+        $clicks[$name]     = ($clicks[$name] ?? 0) + (int)$n;
+        $clickViews[$name] = ($clickViews[$name] ?? 0) + 1;
+    }
 }
 
 usort($places, fn($a, $b) => $b['views'] <=> $a['views']);
 arsort($sections);
+arsort($clicks);
+$clicks = array_slice($clicks, 0, 25, true);
 $sectionTotal = array_sum($sections);
 $views = count($rows);
 
@@ -101,6 +107,11 @@ json_ok([
         'avgSeconds' => (int)round($s / $sectionViews[$name]),                    // promedio entre quienes la vieron
         'views'      => $sectionViews[$name],
     ], array_keys($sections), $sections),
+    'clicks' => array_map(fn($name, $n) => [
+        'name'   => (string)$name,
+        'clicks' => $n,
+        'views'  => $clickViews[$name],   // visitas en las que se le hizo clic al menos una vez
+    ], array_keys($clicks), $clicks),
     'langs'   => $langs,
     'devices' => $devices,
 ]);

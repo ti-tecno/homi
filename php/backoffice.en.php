@@ -308,4 +308,9 @@ return [
     'Sin visitas en este periodo.'     => 'No visits in this period.',
     'Aún no hay tiempo medido en este periodo.' => 'No time measured in this period yet.',
     ' en promedio</small>'             => ' on average</small>',
+    'A qué le hacen clic'              => 'What they click',
+    'Botones y enlaces de la guía, del más al menos usado.' => 'Buttons and links in the guide, most used first.',
+    '<small>clics · en '               => '<small>clicks · in ',
+    ' visitas</small>'                 => ' visits</small>',
+    'Aún no hay clics registrados en este periodo.' => 'No clicks recorded in this period yet.',
 ];

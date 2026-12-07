@@ -379,6 +379,9 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
             <div class="viz-body"><p class="viz-note">Parte del tiempo total que cada zona de la página estuvo en pantalla.</p><div id="vz-sections"></div></div>
           </div>
         </div>
+        <div class="card" style="margin-top:16px"><div class="card-header"><h3>A qué le hacen clic</h3></div>
+          <div class="viz-body"><p class="viz-note">Botones y enlaces de la guía, del más al menos usado.</p><div id="vz-clicks"></div></div>
+        </div>
       </div>
       <div class="viz-tip" id="vizTip"></div>
     </div>
@@ -720,6 +723,9 @@ function initApp() {
   // index.php lee esta cookie para saber si hay sesión (el token vive en localStorage)
   document.cookie='mh_token='+TOKEN+';path=/;SameSite=Lax';
   loadDashboard(); loadProperties(); showDashList('bookings');
+  // Al recargar se vuelve a la sección que estaba abierta (showView la deja en el #hash)
+  const v=location.hash.slice(1);
+  if(v&&v!=='dashboard'&&VIEW_TITLES[v]&&(v!=='admin'||ME.role==='superadmin')) showView(v);
 }
 window.addEventListener('load',()=>{if(TOKEN&&ME){document.getElementById('loginScreen').style.display='none';initApp();}});
 
@@ -731,6 +737,7 @@ function showView(name){
   document.getElementById('nav-'+name)?.classList.add('active');
   document.getElementById('pageTitle').textContent=VIEW_TITLES[name]||name;
   closeSidebar();
+  if(location.hash!=='#'+name) history.replaceState(null,'',name==='dashboard'?location.pathname+location.search:'#'+name);
   if(name==='guests')   loadGuests();
   if(name==='bookings') loadBookings();
   if(name==='reports')  populateReportFilters();
@@ -782,6 +789,9 @@ async function loadVisits(){
     // Zonas de la página
     vizHBars(document.getElementById('vz-sections'),d.sections.map(s=>({n:s.seconds,title:s.name,name:escapeHtml(s.name),
       val:Math.round(s.share)+'% <small>· '+fmtSecs(s.avgSeconds)+' en promedio</small>'})),'Aún no hay tiempo medido en este periodo.');
+    // Clics en botones y enlaces
+    vizHBars(document.getElementById('vz-clicks'),(d.clicks||[]).map(c=>({n:c.clicks,title:c.name,name:escapeHtml(c.name),
+      val:c.clicks+' <small>clics · en '+c.views+' visitas</small>'})),'Aún no hay clics registrados en este periodo.');
   }catch(e){toast(e.message,'error');}
 }
 
