@@ -72,6 +72,8 @@ nav{flex:1;padding:8px 12px;overflow-y:auto;}
 .tax-tab{font-family:var(--font);font-size:14px;font-weight:500;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:background .15s,color .15s;}
 .tax-tab:hover{color:var(--ink);}.tax-tab.active{background:var(--ink);border-color:var(--ink);color:#fff;}
 .tax-pane{display:none;}.tax-pane.active{display:block;}
+.tax-seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:14px;color:var(--muted);}
+.tax-seg .tax-tab{height:32px;padding:0 12px;font-size:13px;}.tax-seg .tax-tab.active{background:var(--accent);border-color:var(--accent);}
 .tax-note{font-size:13px;color:var(--muted);}
 th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 tr.tax-total td{font-weight:600;background:var(--surface-2);border-bottom:none;}
@@ -389,7 +391,6 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
         </div>
       </div>
     </div>
-    </div>
 
     <!-- PROPERTIES -->
     <div class="view" id="view-properties">
@@ -497,7 +498,8 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
       </div>
 
       <div class="tax-pane active" id="tax-summary">
-        <div class="search-bar"><select class="search-select" id="taxSumListing" onchange="renderTaxSummary()" aria-label="Airbnb"></select><span class="tax-note" id="taxSumNote" style="align-self:center"></span></div>
+        <div class="tax-seg" id="taxSumListing" role="group" aria-label="Airbnb"></div>
+        <p class="tax-note" id="taxSumNote" style="margin:0 0 16px"></p>
         <div class="stats-grid" style="margin-bottom:16px">
           <div class="stat-card"><span class="stat-val sm" id="tx-income">—</span><div class="stat-label">Hospedaje cobrado en el año (sin IVA)</div></div>
           <div class="stat-card"><span class="stat-val sm" id="tx-withheld">—</span><div class="stat-label">Impuestos que ya retuvo la plataforma</div></div>
@@ -1820,7 +1822,7 @@ async function deleteUser(id){
 }
 
 // ── Impuestos (api/taxes.php): resumen mensual, facturas de gastos, declaraciones y reparto ──
-let TAX=null,TAX_TAB='summary',TAX_RETURN_ID=null;
+let TAX=null,TAX_TAB='summary',TAX_RETURN_ID=null,TAX_SUM_LISTING='';
 const TAX_PAY_FORMS={'01':'Efectivo','02':'Cheque','03':'Transferencia','04':'Tarjeta de crédito','28':'Tarjeta de débito','99':'Por definir'};
 const money=n=>(Number(n)||0).toLocaleString('es-MX',{style:'currency',currency:'MXN'});
 const pesos=n=>'$'+Math.round(Number(n)||0).toLocaleString('es-MX');
@@ -1869,11 +1871,12 @@ function taxMonthsOf(name){
     return {period:m.period,income:c.income||0,ivaCollected:c.ivaCollected||0,ivaWithheld:c.ivaWithheld||0,isrWithheld:c.isrWithheld||0,deposited:c.deposited||0,creditable:cred};});
 }
 function renderTaxSummary(){
-  const fSel=document.getElementById('taxSumListing'),prev=fSel.value;
-  fSel.innerHTML='<option value="">Todos los Airbnb</option>'+TAX.listings.map(l=>{const pr=TAX.properties.find(p=>p.propertyId===l.propertyId);return `<option value="${escapeHtml(l.name)}">${escapeHtml(pr?pr.name+' · '+l.name:l.name)}</option>`;}).join('');
-  if(TAX.listings.some(l=>l.name===prev)) fSel.value=prev;
-  fSel.parentNode.style.display=TAX.listings.length>1?'':'none';
-  const one=fSel.value;
+  // Botones: Todos y uno por anuncio (con el nombre de su propiedad en Homi si está ligado)
+  if(!TAX.listings.some(l=>l.name===TAX_SUM_LISTING)) TAX_SUM_LISTING='';
+  const one=TAX_SUM_LISTING,seg=document.getElementById('taxSumListing');
+  seg.innerHTML='<span>Ver:</span><button class="tax-tab'+(one?'':' active')+'" data-i="-1">Todos</button>'+TAX.listings.map((l,i)=>{const pr=TAX.properties.find(p=>p.propertyId===l.propertyId);return `<button class="tax-tab${l.name===one?' active':''}" data-i="${i}" title="${escapeHtml(l.name)}">${escapeHtml(pr?pr.name:l.name)}</button>`;}).join('');
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{TAX_SUM_LISTING=b.dataset.i<0?'':TAX.listings[b.dataset.i].name;renderTaxSummary();});
+  seg.style.display=TAX.listings.length>1?'':'none';
   document.getElementById('taxSumNote').textContent=one?'Cifras de este Airbnb. El IVA de gastos solo cuenta las facturas asignadas a su propiedad; lo que hay por pagar y las declaraciones son de toda la cuenta.':'';
   const all=TAX.months,ms=one?taxMonthsOf(one):all,sum=k=>ms.reduce((s,m)=>s+m[k],0);
   document.getElementById('tx-income').textContent=money(sum('income'));
