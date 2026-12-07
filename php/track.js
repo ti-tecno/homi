@@ -1,5 +1,6 @@
 // track.js — Estadísticas de visita para las páginas .html estáticas (guías para huéspedes).
-// Se carga así:  <script src="track.js" data-page="homy-boca-guia-barrio" defer></script>
+// Se carga así:  <script src="track.js?v=2" data-page="homy-boca-guia-barrio" defer></script>
+// (sube el ?v= de la página cada vez que cambies este archivo: el navegador lo guarda en caché)
 // La página marca sus zonas con data-track="Etiqueta en español". Cada segundo que la página está
 // a la vista y con actividad reciente, se suma 1 s al total y 1 s a la zona que queda al centro de
 // la pantalla. Los acumulados se mandan a api/track.php, que guarda una fila por visita (`view`) y
