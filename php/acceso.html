@@ -342,6 +342,8 @@ body.locked .gate { display: flex; }
 </style>
 </head>
 <body class="locked">
+<!-- Switch ES / EN: lleva a access.html con el mismo ?guest= y deja la cookie lang para el resto del sitio -->
+<a href="access.html" hreflang="en" lang="en" aria-label="View in English" style="position:fixed;top:12px;right:12px;z-index:1000;background:#fff;color:#0E284A;padding:6px 12px;border-radius:99px;font:500 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)" onclick="document.cookie='lang=en;path=/;max-age=31536000;samesite=lax';this.href='access.html'+location.search"><b>ES</b> / <span style="opacity:.6">EN</span></a>
 
 <!-- ══ ACCESO POR HUÉSPED: sin ?guest=ID válido no se muestra nada ══ -->
 <div class="gate" id="gate">

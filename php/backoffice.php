@@ -1,6 +1,8 @@
 <?php
 // backoffice.php — Panel de administración MarHost
 require_once __DIR__ . '/api/config.php';
+require_once __DIR__ . '/i18n.php';
+$lang = page_lang(__DIR__ . '/backoffice.en.php');
 
 // Si no hay token en cookie, simplemente muestra el login (el JS lo maneja)
 // Opcionalmente redirigir si no hay sesión:
@@ -55,6 +57,9 @@ nav{flex:1;padding:8px 12px;overflow-y:auto;}
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 .topbar{height:64px;padding:0 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:var(--surface);flex-shrink:0;}
 .topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.lang-switch{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 4px;border-radius:var(--r-sm);}.lang-switch .muted{color:var(--muted);}.lang-switch:hover{background:rgba(31,43,77,.05);}
+.login-lang{display:flex;justify-content:flex-end;margin:-24px -12px 8px 0;}
 .hamburger{display:none;background:none;border:1px solid var(--border);border-radius:var(--r-sm);color:var(--ink);font-size:18px;width:40px;height:40px;cursor:pointer;}
 .page-title{font-family:var(--font);font-size:20px;font-weight:500;letter-spacing:-.01em;}
 .notif-btn{background:none;border:1px solid var(--border);color:var(--ink);height:40px;padding:0 12px;border-radius:var(--r-sm);cursor:pointer;font-size:15px;transition:background .15s;}.notif-btn:hover{background:rgba(31,43,77,.05);}
@@ -66,6 +71,7 @@ nav{flex:1;padding:8px 12px;overflow-y:auto;}
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px;}
 @media(min-width:640px){.stats-grid{grid-template-columns:repeat(4,1fr);gap:16px;}}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:20px;}
+.stat-card[data-list]{cursor:pointer;transition:border-color .15s;}.stat-card[data-list]:hover,.stat-card.selected{border-color:var(--accent);}
 .stat-icon{font-size:20px;margin-bottom:12px;display:block;}
 .stat-val{font-family:var(--font);font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1;margin-bottom:6px;display:block;color:var(--ink);font-variant-numeric:tabular-nums;}
 .stat-val.blue{color:var(--ink);}.stat-val.coral{color:var(--coral);}.stat-val.gold{color:var(--gold);}.stat-val.green{color:var(--green);}
@@ -184,6 +190,7 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
 
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
+    <div class="login-lang"><?= lang_switch($lang, 'lang-switch') ?></div>
     <div class="login-logo"><div class="logo-name">Homi</div><div class="login-subtitle" id="authSubtitle">Panel del anfitrión</div></div>
     <!-- Iniciar sesión -->
     <form id="loginForm" onsubmit="event.preventDefault();doLogin()" novalidate>
@@ -240,17 +247,21 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
       <div class="page-title" id="pageTitle">Dashboard</div>
     </div>
-    <button class="notif-btn" onclick="refreshCurrentView()">↻</button>
+    <div class="topbar-right"><?= lang_switch($lang, 'lang-switch') ?><button class="notif-btn" onclick="refreshCurrentView()">↻</button></div>
   </div>
   <div class="content">
 
     <!-- DASHBOARD -->
     <div class="view active" id="view-dashboard">
       <div class="stats-grid">
-        <div class="stat-card blue"><span class="stat-icon">🏠</span><span class="stat-val blue" id="stat-props">—</span><div class="stat-label">Propiedades</div></div>
-        <div class="stat-card coral"><span class="stat-icon">👥</span><span class="stat-val coral" id="stat-guests">—</span><div class="stat-label">Huéspedes</div></div>
-        <div class="stat-card green"><span class="stat-icon">✅</span><span class="stat-val green" id="stat-verified">—</span><div class="stat-label">Verificados</div></div>
-        <div class="stat-card gold"><span class="stat-icon">📅</span><span class="stat-val gold" id="stat-bookings">—</span><div class="stat-label">Reservaciones</div></div>
+        <div class="stat-card blue" data-list="props" role="button" tabindex="0"><span class="stat-icon">🏠</span><span class="stat-val blue" id="stat-props">—</span><div class="stat-label">Propiedades</div></div>
+        <div class="stat-card coral" data-list="guests" role="button" tabindex="0"><span class="stat-icon">👥</span><span class="stat-val coral" id="stat-guests">—</span><div class="stat-label">Huéspedes</div></div>
+        <div class="stat-card green" data-list="verified" role="button" tabindex="0"><span class="stat-icon">✅</span><span class="stat-val green" id="stat-verified">—</span><div class="stat-label">Verificados</div></div>
+        <div class="stat-card gold" data-list="bookings" role="button" tabindex="0"><span class="stat-icon">📅</span><span class="stat-val gold" id="stat-bookings">—</span><div class="stat-label">Reservaciones</div></div>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <div class="card-header"><h3 id="dashListTitle">Reservaciones</h3><button class="btn btn-secondary btn-sm" id="dashListMore">Ver todos →</button></div>
+        <div class="tbl-wrap"><table><thead id="dashListHead"></thead><tbody id="dashListBody"><tr class="loading-row"><td><span class="spinner"></span></td></tr></tbody></table></div>
       </div>
       <div class="card" style="margin-bottom:1.2rem">
         <div class="card-header"><h3>Huéspedes recientes</h3><button class="btn btn-secondary btn-sm" onclick="showView('guests')">Ver todos →</button></div>
@@ -551,6 +562,7 @@ function clearSession(message = '') {
   localStorage.removeItem('mh_token');
   localStorage.removeItem('mh_me');
   localStorage.removeItem(LAST_ACTIVITY_KEY);
+  document.cookie='mh_token=;path=/;max-age=0';
   document.getElementById('loginScreen').style.display = 'flex';
   if (message) showLErr(message);
 }
@@ -649,7 +661,9 @@ function initApp() {
   document.getElementById('tenantAvatar').textContent=(ME.name||'?')[0].toUpperCase();
   document.getElementById('planBadge').textContent='Plan '+(ME.plan||'Basic');
   if(ME.role==='superadmin'){document.getElementById('adminSection').style.display='';document.getElementById('nav-admin').style.display='';}
-  loadDashboard(); loadProperties();
+  // index.php lee esta cookie para saber si hay sesión (el token vive en localStorage)
+  document.cookie='mh_token='+TOKEN+';path=/;SameSite=Lax';
+  loadDashboard(); loadProperties(); showDashList('bookings');
 }
 window.addEventListener('load',()=>{if(TOKEN&&ME){document.getElementById('loginScreen').style.display='none';initApp();}});
 
@@ -686,6 +700,31 @@ async function loadDashboard(){
     else{ptbody.innerHTML=d.byProperty.map(p=>`<tr><td class="td-name">${p.name}</td><td>${p.city}</td><td><span class="td-mono" style="color:var(--accent)">${p.guestCount}</span></td><td><span class="td-mono" style="color:var(--gold)">${p.bookingCount}</span></td><td><button class="btn btn-secondary btn-sm" onclick="showView('guests')">Ver →</button></td></tr>`).join('');}
   }catch(e){toast('Error dashboard: '+e.message,'error');}
 }
+
+// Tarjetas del dashboard: al dar clic muestran su listado en la tabla de abajo
+const DASH_LISTS={
+  props:{title:'Propiedades',view:'properties',cols:['<th>Propiedad</th>','<th>Ciudad</th>','<th>Máx pers.</th>','<th>Estado</th>'],load:async()=>(await api('GET','/properties')).map(p=>[`<span class="td-name">${escapeHtml(p.name||'—')}</span>`,escapeHtml(p.city||'—'),p.maxPersons||'—',p.active?'<span class="badge badge-green">Activa</span>':'<span class="badge badge-coral">Inactiva</span>'])},
+  guests:{title:'Huéspedes',view:'guests',cols:['<th>Folio</th>','<th>Huésped</th>','<th>Propiedad</th>','<th>Check-in</th>','<th>Estado</th>'],load:()=>dashGuests(false)},
+  verified:{title:'Verificados',view:'guests',cols:['<th>Folio</th>','<th>Huésped</th>','<th>Propiedad</th>','<th>Check-in</th>','<th>Estado</th>'],load:()=>dashGuests(true)},
+  bookings:{title:'Reservaciones',view:'bookings',cols:['<th>Nº Reservación</th>','<th>Propiedad</th>','<th>Huésped</th>','<th>Check-in</th>','<th>Check-out</th>'],load:async()=>(await api('GET','/bookings')).filter(b=>b.status==='confirmed').map(b=>[`<span class="badge badge-blue">${escapeHtml(b.reservationCode||'—')}</span>`,escapeHtml(b.propertyName||'—'),escapeHtml(b.guestName||(b.fromCalendar?'Huésped de '+(b.platform||'Airbnb'):'—')),`<span class="td-mono">${escapeHtml(b.checkin||'—')}</span>`,`<span class="td-mono">${escapeHtml(b.checkout||'—')}</span>`])}
+};
+async function dashGuests(onlyVerified){
+  return (await api('GET','/guests?limit=200')).filter(g=>!onlyVerified||g.verified).map(g=>[`<span class="td-mono">${escapeHtml(g.folio||'—')}</span>`,`<div class="td-name">${escapeHtml((g.nombre||'')+' '+(g.apellidoP||''))}</div><div class="td-sub">${escapeHtml(g.email||'')}</div>`,escapeHtml(g.propertyName||'—'),`<span class="td-mono">${escapeHtml(g.checkin||'—')}</span>`,g.verified?'<span class="badge badge-green">Verificado</span>':'<span class="badge badge-gold">Pendiente</span>']);
+}
+async function showDashList(kind){
+  const l=DASH_LISTS[kind], body=document.getElementById('dashListBody'), n=l.cols.length;
+  document.querySelectorAll('.stat-card[data-list]').forEach(c=>c.classList.toggle('selected',c.dataset.list===kind));
+  document.getElementById('dashListTitle').textContent=l.title;
+  document.getElementById('dashListMore').onclick=()=>showView(l.view);
+  document.getElementById('dashListHead').innerHTML='<tr>'+l.cols.join('')+'</tr>';
+  body.innerHTML=`<tr class="loading-row"><td colspan="${n}"><span class="spinner"></span></td></tr>`;
+  try{
+    const rows=await l.load();
+    body.innerHTML=rows.length?rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${n}" style="text-align:center;color:var(--muted);padding:2rem">Sin registros</td></tr>`;
+  }catch(e){body.innerHTML='';toast('Error: '+e.message,'error');}
+}
+document.addEventListener('click',e=>{const c=e.target.closest('.stat-card[data-list]');if(c)showDashList(c.dataset.list);});
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('.stat-card[data-list]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showDashList(c.dataset.list);}});
 
 async function loadProperties(){
   try{PROPERTIES=await api('GET','/properties');renderProperties();populatePropertySelects();}

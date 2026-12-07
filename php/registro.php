@@ -1,3 +1,8 @@
+<?php
+// Switch ES / EN (i18n.php): en inglés la página se traduce al salir con registro.en.php
+require_once __DIR__ . '/i18n.php';
+$lang = page_lang(__DIR__ . '/registro.en.php');
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -378,6 +383,7 @@ textarea { resize:vertical; min-height:80px; line-height:1.6; }
 </style>
 </head>
 <body class="prop-default">
+<?= lang_switch($lang, 'lang-switch', 'position:fixed;top:12px;right:12px;z-index:1000;background:#fff;color:#0E284A;padding:6px 12px;border-radius:99px;font:500 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)') ?>
 
 <div class="page">
 
@@ -549,9 +555,9 @@ textarea { resize:vertical; min-height:80px; line-height:1.6; }
           <label>Hora estimada de llegada</label>
           <select id="horaLlegada">
             <option value="">— Opcional —</option>
-            <option>Antes de las 12:00 pm</option><option>12:00 pm – 3:00 pm</option>
+            <option value="Antes de las 12:00 pm">Antes de las 12:00 pm</option><option>12:00 pm – 3:00 pm</option>
             <option>3:00 pm – 6:00 pm</option><option>6:00 pm – 9:00 pm</option>
-            <option>Después de las 9:00 pm</option>
+            <option value="Después de las 9:00 pm">Después de las 9:00 pm</option>
           </select>
         </div>
       </div>

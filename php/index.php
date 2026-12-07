@@ -14,6 +14,11 @@ if (str_starts_with($h, 'Bearer ')) {
     $isLoggedIn = (bool)jwt_decode(substr($h, 7));
 }
 
+// ── Idioma: switch ES / EN de la barra (i18n.php) ──
+require_once __DIR__ . '/i18n.php';
+$lang       = page_lang(__DIR__ . '/index.en.php');
+$langSwitch = lang_switch($lang, 'nav__link nav__lang');
+
 $appUrl    = APP_URL;
 $year      = date('Y');
 // La acción principal se escribe igual en la barra, el hero y el cierre
@@ -155,7 +160,8 @@ $arrow     = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path 
   #preguntas .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 }
 @media (max-width: 639px) { #preguntas .faq__item.no-phone { display: none; } }
-@media (min-width: 640px) and (max-width: 1023px) { .closing__links .grid > .span-8 { grid-column: 1 / -1; } .closing__links .grid > .footer__col { grid-column: auto / span 6; } }
+/* El switch de idioma sigue en la barra del celular aunque el menú esté cerrado; en menos de 380px no cabe y queda dentro del menú */
+@media (min-width: 380px) and (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .nav__lang { display: inline-flex; } }@media (min-width: 640px) and (max-width: 1023px) { .closing__links .grid > .span-8 { grid-column: 1 / -1; } .closing__links .grid > .footer__col { grid-column: auto / span 6; } }
 </style>
 </head>
 <body>
@@ -176,6 +182,7 @@ $arrow     = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path 
       <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
     </nav>
     <div class="nav__actions">
+      <?= $langSwitch ?>
       <?php if (!$isLoggedIn): ?><a class="nav__link" href="backoffice.php">Iniciar sesión</a><?php endif; ?>
       <a class="btn btn--primary" href="<?= $mainHref ?>"><?= $mainLabel ?></a>
     </div>
@@ -192,7 +199,7 @@ $arrow     = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path 
       <div class="hero__text span-5">
         <h1 id="hero-h">Registro de huéspedes para anfitriones</h1>
         <p class="hero__lead">Mandas un link por WhatsApp, tu huésped sube su INE y firma el reglamento desde su celular, y tú lo revisas en tu panel. Registro en 3 pasos.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="<?= $mainHref ?>"><?= $mainLabel ?><?= $arrow ?></a><a class="btn btn--secondary" href="#panel">Ver el panel</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="<?= $mainHref ?>"><?= $mainLabel ?><?= $arrow ?></a><?php if ($isLoggedIn): ?><a class="btn btn--secondary" href="#panel">Ver el panel</a><?php else: ?><a class="btn btn--secondary" href="backoffice.php">Iniciar sesión</a><?php endif; ?></div>
         <p class="hero__proof">Sin apps que instalar: tu huésped solo abre el link.</p>
       </div>
       <div class="hero__art span-6 start-7" role="img" aria-label="El panel de Homi con los huéspedes de la semana y el registro de Ana Torres completo">
