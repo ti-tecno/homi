@@ -104,8 +104,16 @@ function geo_lookup(PDO $pdo, string $ip, string $ipHash): array {
     $public = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
     if (!$public || GEO_LOOKUP_URL === '') return [null, null, null];
 
-    $ctx = stream_context_create(['http' => ['timeout' => 2, 'ignore_errors' => true, 'header' => "User-Agent: homi-track\r\n"]]);
-    $raw = @file_get_contents(sprintf(GEO_LOOKUP_URL, rawurlencode($ip)), false, $ctx);
+    // Con cURL: en el hosting allow_url_fopen está apagado y file_get_contents() no abre URLs
+    $url = sprintf(GEO_LOOKUP_URL, rawurlencode($ip));
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3, CURLOPT_CONNECTTIMEOUT => 2, CURLOPT_USERAGENT => 'homi-track']);
+        $raw = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $raw = @file_get_contents($url, false, stream_context_create(['http' => ['timeout' => 3, 'ignore_errors' => true]]));
+    }
     $geo = $raw ? json_decode($raw, true) : null;
     if (!is_array($geo) || ($geo['success'] ?? true) === false || empty($geo['country'])) return [null, null, null];
 
