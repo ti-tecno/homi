@@ -70,6 +70,28 @@ nav{flex:1;padding:8px 12px;overflow-y:auto;}
 /* ── Métricas ── */
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px;}
 @media(min-width:640px){.stats-grid{grid-template-columns:repeat(4,1fr);gap:16px;}}
+/* ── Visitas de guías: gráficas hechas con divs (sin librerías) ── */
+.viz-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;}
+@media(min-width:900px){.viz-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.viz-body{padding:20px;}
+.viz-note{font-size:13px;color:var(--muted);margin:0 0 16px;}
+.viz-empty{padding:32px 20px;text-align:center;color:var(--muted);font-size:14px;}
+.stat-val.sm{font-size:20px;line-height:1.3;letter-spacing:-.01em;}
+.vbars{display:flex;align-items:flex-end;gap:2px;height:180px;border-bottom:1px solid var(--border);position:relative;}
+.vbars .vcol{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0;cursor:default;}
+.vbars .vbar{width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:0;transition:opacity .15s;}
+.vbars .vcol:hover .vbar,.vbars .vcol:focus .vbar{opacity:.7;}
+.vbars .vmax{position:absolute;top:0;left:0;right:0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);padding-top:2px;pointer-events:none;font-variant-numeric:tabular-nums;}
+.vaxis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;}
+.hbar + .hbar{border-top:1px solid var(--line);}
+.hbar-name{font-size:14px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hbar-name small{font-weight:400;color:var(--muted);font-size:13px;}
+.hbar-val{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.hbar-val small{color:var(--muted);font-size:13px;}
+.hbar-track{grid-column:1/-1;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;}
+.hbar-fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px;}
+.viz-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:var(--r-sm);white-space:nowrap;display:none;}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:20px;}
 .stat-card[data-list]{cursor:pointer;transition:border-color .15s;}.stat-card[data-list]:hover,.stat-card.selected{border-color:var(--accent);}
 .stat-icon{font-size:20px;margin-bottom:12px;display:block;}
@@ -227,6 +249,7 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
     <div class="nav-item" onclick="showView('bookings')" id="nav-bookings"><span class="nav-icon">📅</span>Reservaciones</div>
     <div class="nav-section">Reportes</div>
     <div class="nav-item" onclick="showView('reports')" id="nav-reports"><span class="nav-icon">📄</span>Exportar datos</div>
+    <div class="nav-item" onclick="showView('visits')" id="nav-visits"><span class="nav-icon">📈</span>Visitas de guías</div>
     <div class="nav-section">Cuenta</div>
     <div class="nav-item" onclick="showView('users')" id="nav-users"><span class="nav-icon">🔐</span>Usuarios</div>
     <div class="nav-section" id="adminSection" style="display:none">SaaS Admin</div>
@@ -326,6 +349,38 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface-2);}
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- VISITAS DE GUÍAS: visitas, lugares y tiempo por zona de las guías públicas (api/analytics.php) -->
+    <div class="view" id="view-visits">
+      <div class="sec-header">
+        <div class="sec-title">Visitas <em>de guías</em></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select class="search-select" id="visitsPage" onchange="loadVisits()" aria-label="Guía"></select>
+          <select class="search-select" id="visitsDays" onchange="loadVisits()" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select>
+        </div>
+      </div>
+      <div id="visitsEmpty" class="card viz-empty" style="display:none"></div>
+      <div id="visitsData">
+        <div class="stats-grid" style="margin-bottom:0">
+          <div class="stat-card"><span class="stat-val" id="vz-views">—</span><div class="stat-label">Visitas</div></div>
+          <div class="stat-card"><span class="stat-val" id="vz-visitors">—</span><div class="stat-label">Visitantes únicos</div></div>
+          <div class="stat-card"><span class="stat-val" id="vz-avg">—</span><div class="stat-label">Tiempo promedio por visita</div></div>
+          <div class="stat-card"><span class="stat-val sm" id="vz-top">—</span><div class="stat-label">Zona más vista</div></div>
+        </div>
+        <div class="card" style="margin-top:16px"><div class="card-header"><h3>Visitas por día</h3></div>
+          <div class="viz-body"><div class="vbars" id="vz-days"></div><div class="vaxis" id="vz-days-axis"></div></div>
+        </div>
+        <div class="viz-grid">
+          <div class="card"><div class="card-header"><h3>Desde dónde la consultan</h3></div>
+            <div class="viz-body"><p class="viz-note">Ciudad aproximada según la conexión de internet del visitante.</p><div id="vz-places"></div></div>
+          </div>
+          <div class="card"><div class="card-header"><h3>Dónde pasan más tiempo</h3></div>
+            <div class="viz-body"><p class="viz-note">Parte del tiempo total que cada zona de la página estuvo en pantalla.</p><div id="vz-sections"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="viz-tip" id="vizTip"></div>
     </div>
 
     <!-- ADMIN SaaS -->
@@ -499,6 +554,7 @@ function phpUrl(method, path) {
   if (path === '/admin/tenants')       return base + '/api/admin.php';
   if (path === '/users')               return base + '/api/users.php';
   if (path === '/ical')                return base + '/api/ical.php';
+  if (path.startsWith('/analytics'))   return base + '/api/analytics.php' + (path.includes('?') ? path.substring(path.indexOf('?')) : '');
   if (path.startsWith('/ical/'))       return base + '/api/ical.php?propertyId=' + encodeURIComponent(path.split('/')[2]);
   if (path.startsWith('/users/'))      return base + '/api/users.php?id=' + encodeURIComponent(path.split('/')[2]);
 
@@ -667,7 +723,7 @@ function initApp() {
 }
 window.addEventListener('load',()=>{if(TOKEN&&ME){document.getElementById('loginScreen').style.display='none';initApp();}});
 
-const VIEW_TITLES={dashboard:'Dashboard',properties:'Propiedades',guests:'Huéspedes',bookings:'Reservaciones',reports:'Reportes',users:'Usuarios',admin:'Clientes SaaS'};
+const VIEW_TITLES={dashboard:'Dashboard',properties:'Propiedades',guests:'Huéspedes',bookings:'Reservaciones',reports:'Reportes',users:'Usuarios',visits:'Visitas de guías',admin:'Clientes SaaS'};
 function showView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name)?.classList.add('active');
@@ -680,10 +736,54 @@ function showView(name){
   if(name==='reports')  populateReportFilters();
   if(name==='admin')    loadAdminTenants();
   if(name==='users')    loadUsers();
+  if(name==='visits')   loadVisits();
 }
 function refreshCurrentView(){const a=document.querySelector('.nav-item.active');if(!a)return;const id=a.id.replace('nav-','');if(id==='dashboard')loadDashboard();else showView(id);}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('show');}
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('show');}
+
+// ── Visitas de guías (api/analytics.php; los datos los manda track.js desde la guía) ──
+function fmtSecs(s){s=Math.round(s||0);if(s<60)return s+' s';const m=Math.floor(s/60),r=s%60;return m+' min'+(r?' '+r+' s':'');}
+function vizDay(iso,long){const d=new Date(iso+'T12:00:00');return d.toLocaleDateString('es-MX',long?{weekday:'short',day:'numeric',month:'short'}:{day:'numeric',month:'short'});}
+function vizTip(ev,html){const t=document.getElementById('vizTip');if(!html){t.style.display='none';return;}t.innerHTML=html;t.style.display='block';const r=ev.currentTarget.getBoundingClientRect();const w=t.offsetWidth;t.style.left=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,r.top-t.offsetHeight-6)+'px';}
+// Barras horizontales: nombre, valor y barra proporcional al mayor
+function vizHBars(el,rows,emptyMsg){
+  if(!rows.length){el.innerHTML='<div class="viz-empty">'+emptyMsg+'</div>';return;}
+  const max=Math.max(...rows.map(r=>r.n))||1;
+  el.innerHTML=rows.map(r=>`<div class="hbar"><div class="hbar-name" title="${escapeHtml(r.title||'')}">${r.name}</div><div class="hbar-val">${r.val}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(r.n*100/max).toFixed(1)}%"></div></div></div>`).join('');
+}
+async function loadVisits(){
+  const pageSel=document.getElementById('visitsPage'),days=document.getElementById('visitsDays').value;
+  const empty=document.getElementById('visitsEmpty'),data=document.getElementById('visitsData');
+  try{
+    const d=await api('GET','/analytics?days='+days+(pageSel.value?'&page='+encodeURIComponent(pageSel.value):''));
+    if(!d.pages.length){pageSel.style.display='none';data.style.display='none';empty.style.display='';empty.textContent='Todavía no hay guías con registro de visitas en esta cuenta.';return;}
+    pageSel.innerHTML=d.pages.map(p=>`<option value="${escapeHtml(p.slug)}"${p.slug===d.page?' selected':''}>${escapeHtml(p.title)}</option>`).join('');
+    pageSel.style.display=d.pages.length>1?'':'none';
+    empty.style.display='none';data.style.display='';
+    const t=d.totals;
+    document.getElementById('vz-views').textContent=t.views;
+    document.getElementById('vz-visitors').textContent=t.visitors;
+    document.getElementById('vz-avg').textContent=t.views?fmtSecs(t.avgSeconds):'—';
+    document.getElementById('vz-top').textContent=d.sections.length?d.sections[0].name:'—';
+    // Visitas por día
+    const max=Math.max(...d.byDay.map(x=>x.views),1),box=document.getElementById('vz-days');
+    box.innerHTML='<div class="vmax">'+max+'</div>'+d.byDay.map((x,i)=>`<div class="vcol" tabindex="0" data-i="${i}"><div class="vbar" style="height:${(x.views*100/max).toFixed(1)}%"></div></div>`).join('');
+    box.querySelectorAll('.vcol').forEach(c=>{const x=d.byDay[c.dataset.i];const show=ev=>vizTip(ev,`<b>${vizDay(x.date,true)}</b><br>${x.views} visitas · ${x.visitors} visitantes`);c.addEventListener('mouseenter',show);c.addEventListener('focus',show);c.addEventListener('mouseleave',ev=>vizTip(ev));c.addEventListener('blur',ev=>vizTip(ev));});
+    const n=d.byDay.length;
+    document.getElementById('vz-days-axis').innerHTML=[0,Math.floor((n-1)/2),n-1].map(i=>'<span>'+vizDay(d.byDay[i].date)+'</span>').join('');
+    // Lugares
+    vizHBars(document.getElementById('vz-places'),d.places.map(p=>{
+      const place=p.country?[p.city,p.region].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', '):'';
+      return {n:p.views,title:[place,p.country].filter(Boolean).join(' · '),
+        name:p.country?(place?escapeHtml(place)+' <small>· '+escapeHtml(p.country)+'</small>':escapeHtml(p.country)):'<small>Ubicación desconocida</small>',
+        val:p.views+' <small>visitas</small>'};
+    }),'Sin visitas en este periodo.');
+    // Zonas de la página
+    vizHBars(document.getElementById('vz-sections'),d.sections.map(s=>({n:s.seconds,title:s.name,name:escapeHtml(s.name),
+      val:Math.round(s.share)+'% <small>· '+fmtSecs(s.avgSeconds)+' en promedio</small>'})),'Aún no hay tiempo medido en este periodo.');
+  }catch(e){toast(e.message,'error');}
+}
 
 async function loadDashboard(){
   try{

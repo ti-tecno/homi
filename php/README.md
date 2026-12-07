@@ -153,6 +153,8 @@ Cada arrendador:
 | DELETE | `/api/guests.php?id=X`           | Eliminar huésped             |
 | POST   | `/api/documents.php?guestId=X`   | Subir documento              |
 | GET    | `/api/documents.php?guestId=X`   | Listar documentos            |
+| POST   | `/api/track.php`                 | Registrar visita a una guía (público, lo llama `track.js`) |
+| GET    | `/api/analytics.php?page=X&days=30` | Visitas, lugares y tiempo por zona de una guía |
 | GET    | `/api/dashboard.php`             | Estadísticas                 |
 | GET    | `/api/bookings.php`              | Reservaciones                |
 | POST   | `/api/bookings.php`              | Nueva reservación            |
